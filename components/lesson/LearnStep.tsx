@@ -8,7 +8,7 @@ export function LearnStep({ lesson, onNext }: { lesson: Lesson; onNext: () => vo
     <>
       <div className="step-body">
         <div className="flex items-center gap-5">
-          <span className="keycap shrink-0 [--size:4.5rem] sm:[--size:6rem]" style={{ "--k": "var(--unit)" } as React.CSSProperties}>
+          <span className="keycap shrink-0 [--size:4.5rem] sm:[--size:6rem]" data-long={lesson.keycap.length > 4 || undefined} style={{ "--k": "var(--unit)" } as React.CSSProperties}>
             {lesson.keycap}
           </span>
           <div>

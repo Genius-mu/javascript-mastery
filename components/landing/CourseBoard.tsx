@@ -24,6 +24,7 @@ export function CourseBoard() {
               <li key={id}>
                 <Link
                   href={`/learn/day/${id}`}
+                  data-long={getLesson(id)!.keycap.length > 4 || undefined}
                   title={SHORT_TITLES[id]}
                   aria-label={`Day ${id}: ${getLesson(id)?.title}`}
                   className="keycap [--k:inherit] [--size:3.75rem] active:translate-y-1 sm:[--size:4.25rem]"

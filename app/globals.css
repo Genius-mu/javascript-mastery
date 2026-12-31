@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-sans: "Rubik Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
@@ -323,6 +323,8 @@ body {
     inset 0 0 0 calc(var(--size) * 0.05) color-mix(in oklab, var(--k) 82%, #12091b),
     0 calc(var(--size) * 0.1) 0 color-mix(in oklab, var(--k) 50%, #12091b);
 }
+/* Legends such as "delete" need smaller letters to fit. */
+.keycap[data-long] { font-size: calc(var(--size) * 0.2); }
 }
 
 :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }

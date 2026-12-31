@@ -91,6 +91,7 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
                 <span
                   className={`keycap path-key ${isNext ? "path-next" : ""}`}
                   data-locked={!open || undefined}
+                  data-long={lesson.keycap.length > 4 || undefined}
                 >
                   {lesson.keycap}
                 </span>
