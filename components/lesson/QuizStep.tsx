@@ -9,6 +9,9 @@ import { shuffled } from "@/lib/shuffle";
 import { playSound } from "@/lib/sound";
 import { StepFooter } from "./StepFooter";
 
+/** Answers that are code read better in the code font. */
+const looksLikeCode = (text: string) => /[(){}[\]=<>`;]|\/\/|\/\*|\w\.\w|\+\+/.test(text);
+
 interface QuizStepProps {
   question: Question;
   /** Shown above the question, such as "Question 1 of 3". */
@@ -80,7 +83,7 @@ export function QuizStep({ question, label, seed, onNext }: QuizStepProps) {
                 <span aria-hidden="true" className="font-mono text-sm opacity-70">
                   {index + 1}
                 </span>
-                <span className={question.prints ? "font-mono" : ""}>{option}</span>
+                <span className={question.prints || looksLikeCode(option) ? "font-mono [font-variant-ligatures:none]" : ""}>{option}</span>
                 {checked && option === answer && <Icon name="check" className="ml-auto size-5" />}
                 {checked && option === picked && !correct && <Icon name="close" className="ml-auto size-5" />}
               </button>
