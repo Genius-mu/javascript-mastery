@@ -153,7 +153,7 @@ console.log(studlyCapVar, properCamelCase, titleCaseOver);`,
       "Performing math on uninitialized variables yields NaN (Not a Number)."
     ],
     exercise: {
-      prompt: "Fix the capitalization so all variables follow camelCase format.",
+      prompt: "Rename both variables to camelCase (studlyCapVar and titleCaseOver), then set them to 10 and 9000.",
       starterCode: `var StUDLyCapVaR;\nvar TitleCaseOver;\n// Fix declaration and usage`,
       solutionCode: `var studlyCapVar = 10;\nvar titleCaseOver = 9000;\nconsole.log(studlyCapVar, titleCaseOver);`,
       hint: "First word lowercase, subsequent words capitalized (e.g., studlyCapVar)."
@@ -214,7 +214,7 @@ c *= 5;  // c = c * 5  (60)`,
       "Compound assignment operators (+=, -=, *=, /=) modify a variable in-place."
     ],
     exercise: {
-      prompt: "Use compound operators to add 5 to 'num', multiply 'num' by 2, and find remainder when divided by 3.",
+      prompt: "Use compound operators to add 5 to 'num', multiply 'num' by 2, then save the remainder of dividing it by 3 in a variable called 'rem'.",
       starterCode: `let num = 10;\n// Modify num below\n`,
       solutionCode: `let num = 10;\nnum += 5; // 15\nnum *= 2; // 30\nlet rem = num % 3; // 0\nconsole.log(num, rem);`,
       hint: "Use num += 5 and num *= 2."
@@ -249,7 +249,7 @@ myStr += "Second part.";`,
       "Strings can be enclosed in double quotes, single quotes, or template backticks."
     ],
     exercise: {
-      prompt: "Construct a string 'greeting' containing 'Hello, ' + your name + '!' using the '+' operator.",
+      prompt: "Use + to build 'greeting' from 'Hello, ', the name variable and '!'.",
       starterCode: `let name = "Developer";\nlet greeting;\n// Construct greeting below`,
       solutionCode: `let name = "Developer";\nlet greeting = "Hello, " + name + "!";\nconsole.log(greeting);`,
       hint: "Concatenate string literals with '+' operator."
@@ -283,7 +283,7 @@ str = "Hello World"; // Must reassign entire string`,
       "Strings are immutable in JavaScript."
     ],
     exercise: {
-      prompt: "Find the 3rd character and the last character of string 'language' = 'JavaScript'.",
+      prompt: "Save the 3rd character of 'language' in 'thirdChar' and the last one in 'lastChar'.",
       starterCode: `let language = "JavaScript";\nlet thirdChar;\nlet lastChar;`,
       solutionCode: `let language = "JavaScript";\nlet thirdChar = language[2]; // 'v'\nlet lastChar = language[language.length - 1]; // 't'\nconsole.log(thirdChar, lastChar);`,
       hint: "Remember zero indexing: 3rd char is index 2."
@@ -478,7 +478,7 @@ function testLogicalOr(val) {
       "Logical OR (||) returns true if AT LEAST ONE operand evaluates to true."
     ],
     exercise: {
-      prompt: "Write a function 'checkAge' returning 'Eligible' if age is between 18 and 65 inclusive.",
+      prompt: "Write a function 'checkAge' that returns 'Eligible' if age is from 18 to 65 (both included), and 'Not Eligible' otherwise.",
       starterCode: `function checkAge(age) {\n  // Write condition using && operator\n}`,
       solutionCode: `function checkAge(age) {\n  if (age >= 18 && age <= 65) {\n    return "Eligible";\n  }\n  return "Not Eligible";\n}\nconsole.log(checkAge(25));`,
       hint: "Use `if (age >= 18 && age <= 65)`."
@@ -783,7 +783,7 @@ let entreeValue = myObj["an entree"];`,
       "Use bracket notation ['property'] when key contains spaces or special characters."
     ],
     exercise: {
-      prompt: "Access the 'make' property of car object using dot notation and 'fuel type' using bracket notation.",
+      prompt: "Save the car's make in 'make' using a dot, and its fuel type in 'fuel' using brackets.",
       starterCode: `let car = { make: "Toyota", "fuel type": "Hybrid" };\nlet make;\nlet fuel;`,
       solutionCode: `let car = { make: "Toyota", "fuel type": "Hybrid" };\nlet make = car.make;\nlet fuel = car["fuel type"];\nconsole.log(make, fuel);`,
       hint: "car.make for dot notation, car['fuel type'] for bracket notation."
@@ -904,7 +904,7 @@ let secondTree = myPlants[1].list[1]; // "pine"`,
       "Access nested arrays by chaining bracket indices after object keys."
     ],
     exercise: {
-      prompt: "Access 'tulip' from the myPlants nested array structure.",
+      prompt: "Read 'tulip' out of myPlants and save it in 'flower'.",
       starterCode: `let myPlants = [\n  { type: "flowers", list: ["rose", "tulip"] }\n];\nlet flower;`,
       solutionCode: `let myPlants = [\n  { type: "flowers", list: ["rose", "tulip"] }\n];\nlet flower = myPlants[0].list[1];\nconsole.log(flower); // "tulip"`,
       hint: "myPlants[0].list[1]"
@@ -1147,7 +1147,7 @@ console.log(num2);`,
       "The radix specifies the numeral system base (e.g. 2 for binary, 16 for hex, 10 for decimal)."
     ],
     exercise: {
-      prompt: "Parse binary string '111' into an integer using parseInt with radix 2.",
+      prompt: "Use parseInt with radix 2 to turn the binary text '111' into a number. Save it in 'decimalNum'.",
       starterCode: `let binaryStr = "111";\nlet decimalNum;`,
       solutionCode: `let binaryStr = "111";\nlet decimalNum = parseInt(binaryStr, 2);\nconsole.log(decimalNum); // 7`,
       hint: "Use `parseInt(binaryStr, 2)`."
@@ -1351,7 +1351,7 @@ console.log(greeting);`,
       "Preserve multi-line formatting without \\n escape characters."
     ],
     exercise: {
-      prompt: "Construct a string using template literals: 'Item: [name], Price: $[price]'.",
+      prompt: "Use a template literal to set 'summary' to: Item: Book, Price: $15. Fill in the item and price from the variables.",
       starterCode: `const item = "Book";\nconst price = 15;\nlet summary;`,
       solutionCode: `const item = "Book";\nconst price = 15;\nlet summary = \`Item: \${item}, Price: $\${price}\`;\nconsole.log(summary);`,
       hint: "Use backticks \`Item: \${item}, Price: $\${price}\`."
@@ -1385,7 +1385,7 @@ console.log(bicycle.gear); // 3`,
       "Omit the 'function' keyword when defining methods inside object literals."
     ],
     exercise: {
-      prompt: "Define a method 'greet()' inside person object using ES6 method shorthand.",
+      prompt: "Add a method 'greet' to the user object with the short method syntax. It should return a greeting that includes the user's name.",
       starterCode: `const user = {\n  name: "Alex",\n  // Add concise greet method\n};`,
       solutionCode: `const user = {\n  name: "Alex",\n  greet() {\n    return \`Hi, I am \${this.name}\`;\n  }\n};\nconsole.log(user.greet());`,
       hint: "Use `greet() { return ...; }` inside object."
@@ -1498,10 +1498,10 @@ console.log(subtract(7, 4)); // 3`,
       "Use export default for a fallback single main export per file, imported without curly braces."
     ],
     exercise: {
-      prompt: "Write named export syntax for function 'add' and import syntax for importing 'add' from './math.js'.",
-      starterCode: `// Write export statement\n// Write import statement`,
-      solutionCode: `export const add = (x, y) => x + y;\nimport { add } from "./math.js";`,
-      hint: "`export const add = ...` and `import { add } from './math.js'`."
+      prompt: "Write a file that shares two things: a named export 'add' that returns x + y, and a default export function 'greet' that returns 'Hello'.",
+      starterCode: `// file: tools.js\n// Export add and greet below\n`,
+      solutionCode: `// file: tools.js\nexport const add = (x, y) => x + y;\n\nexport default function greet() {\n  return "Hello";\n}\n\nconsole.log(add(2, 3), greet());`,
+      hint: "Start one line with `export const add =` and the other with `export default function greet()`."
     }
   }
 ];
