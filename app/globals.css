@@ -411,22 +411,27 @@ body {
 
 /* The line from one key to the next. It takes the unit colour once passed. */
 .flow-cell::before {
-  --line: var(--color-raised);
   content: "";
   position: absolute;
-  background: var(--line);
+  top: calc(var(--key) / 2 - 3px);
+  border: 0 solid var(--color-raised);
 }
-.flow-cell[data-passed]::before { --line: color-mix(in oklab, var(--unit) 60%, var(--color-night)); }
-.flow-cell[data-turn="right"]::before { left: 50%; right: -50%; top: calc(var(--key) / 2 - 3px); height: 6px; }
-.flow-cell[data-turn="left"]::before { right: 50%; left: -50%; top: calc(var(--key) / 2 - 3px); height: 6px; }
-.flow-cell[data-turn="down"]::before { display: none; }
-.flow-cell[data-turn="none"]::before { display: none; }
-
+.flow-cell[data-passed]::before { border-color: color-mix(in oklab, var(--unit) 60%, var(--color-night)); }
+@media (max-width: 39.99rem) {
+  .flow-cell[data-turn="right"]::before { left: 50%; right: -50%; border-top-width: 6px; }
+  .flow-cell[data-turn="left"]::before { left: -50%; right: 50%; border-top-width: 6px; }
+  .flow-cell[data-turn^="down"]::before { height: calc(100% + var(--gap) + 6px); border-width: 6px; border-radius: 18px; }
+  .flow-cell[data-turn="down-right"]::before { left: 50%; right: -5px; border-left-width: 0; }
+  .flow-cell[data-turn="down-left"]::before { left: -5px; right: 50%; border-right-width: 0; }
+  .flow-cell[data-turn="none"]::before { display: none; }
+}
 @media (min-width: 40rem) {
   .flow { --key: 5rem; --gap: 2.5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .flow-cell { grid-column: var(--col-lg); grid-row: var(--row-lg); }
-  .flow-cell[data-turn-lg="right"]::before { display: block; left: 50%; right: -50%; top: calc(var(--key) / 2 - 3px); height: 6px; }
-  .flow-cell[data-turn-lg="left"]::before { display: block; right: 50%; left: -50%; top: calc(var(--key) / 2 - 3px); height: 6px; }
-  .flow-cell[data-turn-lg="down"]::before,
+  .flow-cell[data-turn-lg="right"]::before { left: 50%; right: -50%; border-top-width: 6px; }
+  .flow-cell[data-turn-lg="left"]::before { left: -50%; right: 50%; border-top-width: 6px; }
+  .flow-cell[data-turn-lg^="down"]::before { height: calc(100% + var(--gap) + 6px); border-width: 6px; border-radius: 18px; }
+  .flow-cell[data-turn-lg="down-right"]::before { left: 50%; right: -5px; border-left-width: 0; }
+  .flow-cell[data-turn-lg="down-left"]::before { left: -5px; right: 50%; border-right-width: 0; }
   .flow-cell[data-turn-lg="none"]::before { display: none; }
 }

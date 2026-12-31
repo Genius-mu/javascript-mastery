@@ -9,7 +9,7 @@ import { SHORT_TITLES, unitColor } from "@/lib/content/look";
 import { isUnlocked, nextLessonId } from "@/lib/game/state";
 import { useGame } from "@/lib/game/store";
 
-type Turn = "right" | "left" | "down" | "none";
+type Turn = "right" | "left" | "down-right" | "down-left" | "none";
 
 /**
  * Lay items out like a flow chart that snakes: left to right, down,
@@ -20,7 +20,7 @@ function snake(index: number, count: number, columns: number) {
   const step = index % columns;
   const forwards = row % 2 === 0;
   let turn: Turn = forwards ? "right" : "left";
-  if (step === columns - 1) turn = "down";
+  if (step === columns - 1) turn = forwards ? "down-right" : "down-left";
   if (index === count - 1) turn = "none";
   return { row: row + 1, column: (forwards ? step : columns - 1 - step) + 1, turn };
 }
