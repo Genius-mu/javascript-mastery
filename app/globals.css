@@ -435,3 +435,8 @@ body {
   .flow-cell[data-turn-lg="down-left"]::before { left: -5px; right: 50%; border-right-width: 0; }
   .flow-cell[data-turn-lg="none"]::before { display: none; }
 }
+
+@media print {
+  header, footer, nav { display: none !important; }
+  .certificate { print-color-adjust: exact; -webkit-print-color-adjust: exact; border: 4px solid #1b1026; }
+}
