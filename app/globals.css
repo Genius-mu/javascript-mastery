@@ -329,3 +329,27 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Lesson steps */
+.step-body {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+}
+.step-body > * { min-width: 0; }
+.step-title {
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.125rem);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  outline: none;
+}
+@media (min-width: 40rem) { .step-body { padding: 2.5rem 1.5rem 3rem; } }
+.key.answer[aria-disabled="true"] { cursor: default; }
+.key.answer[aria-disabled="true"]:not([data-tone]) { color: #1b1026; }
