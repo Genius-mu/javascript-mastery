@@ -353,3 +353,22 @@ body {
 @media (min-width: 40rem) { .step-body { padding: 2.5rem 1.5rem 3rem; } }
 .key.answer[aria-disabled="true"] { cursor: default; }
 .key.answer[aria-disabled="true"]:not([data-tone]) { color: #1b1026; }
+
+/* Rewards */
+.confetti {
+  position: absolute;
+  top: -2rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 4px;
+  background: var(--k);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--k) 55%, #12091b);
+  animation: confetti-fall 2s cubic-bezier(0.3, 0.2, 0.7, 1) both;
+}
+@keyframes confetti-fall {
+  to { transform: translate(var(--drift), 108vh) rotate(var(--spin)); }
+}
+.pop { animation: pop 420ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes pop {
+  from { transform: scale(0.3); opacity: 0; }
+}
