@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: "Rubik Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-night: #1b1026;
+  --color-panel: #281937;
+  --color-raised: #3a264f;
+  --color-line: #4c3563;
+  --color-ink: #fbf3ff;
+  --color-soft: #cdbcda;
+
+  --color-pink: #ff63f9;
+  --color-yellow: #ffd43b;
+  --color-mint: #43e0a0;
+  --color-sky: #5ab8ff;
+  --color-orange: #ff8b4d;
+  --color-violet: #a78bff;
+  --color-red: #ff7a8c;
+}
+
 :root {
   --bg-dark: #000000;
   --surface-dark: #08080c;
@@ -58,8 +78,8 @@ body {
   padding: 0;
   box-sizing: border-box;
   font-family: "Rubik Variable", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #000000;
-  color: #e2e2e2;
+  background-color: #1b1026;
+  color: #fbf3ff;
 }
 
 /* Subtle Tech Grid Pattern Backdrop (pxxl.app style) */
@@ -244,3 +264,68 @@ body {
 .tok-literal, .tok-number { color: #ffd84a; }
 .tok-builtin { color: #ffa77a; }
 .tok-call { color: #82c9ff; }
+
+/* Keycaps: the one shape used for anything you can press. Set --k to colour it. */
+.key {
+  --k: var(--color-pink);
+  --side: color-mix(in oklab, var(--k) 55%, #12091b);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.625rem 1.25rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--k);
+  color: #1b1026;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 5px 0 var(--side);
+  transition: transform 70ms ease-out, box-shadow 70ms ease-out, background-color 120ms;
+}
+.key:hover { background: color-mix(in oklab, var(--k) 88%, white); }
+.key:active,
+.key[data-down="true"] { transform: translateY(4px); box-shadow: 0 1px 0 var(--side); }
+.key[data-tone="quiet"] { --k: var(--color-raised); color: var(--color-ink); }
+.key:disabled,
+.key[aria-disabled="true"] {
+  --k: var(--color-raised);
+  color: #a893ba;
+  cursor: not-allowed;
+}
+
+/* A square key with a code legend. The lighter face sits on a darker body. */
+.keycap {
+  --k: var(--color-pink);
+  --size: 5rem;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0 0.25rem;
+  border-radius: calc(var(--size) * 0.2);
+  background: var(--k);
+  color: #1b1026;
+  font: 700 calc(var(--size) * 0.25) / 1 var(--font-mono);
+  white-space: nowrap;
+  box-shadow:
+    inset 0 0 0 calc(var(--size) * 0.05) color-mix(in oklab, var(--k) 82%, #12091b),
+    0 calc(var(--size) * 0.1) 0 color-mix(in oklab, var(--k) 50%, #12091b);
+}
+
+:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
