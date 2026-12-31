@@ -9,7 +9,6 @@ const TIME_LIMIT_MS = 2000;
 export function runCode(code: string, checks: string[] = []): Promise<RunResult> {
   return new Promise((resolve) => {
     const worker = new Worker(new URL("./worker.ts", import.meta.url), { type: "module" });
-    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const finish = (result: RunResult) => {
       clearTimeout(timer);
@@ -19,7 +18,7 @@ export function runCode(code: string, checks: string[] = []): Promise<RunResult>
     const fail = (error: string) =>
       finish({ logs: [], error, results: checks.map(() => false) });
 
-    timer = setTimeout(
+    const timer = setTimeout(
       () => fail("Stopped after 2 seconds. Check that your loop has a way to end."),
       TIME_LIMIT_MS
     );
