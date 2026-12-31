@@ -1,7 +1,7 @@
 import { CourseBoard } from "@/components/landing/CourseBoard";
 import { Faq } from "@/components/landing/Faq";
+import { HeroKeyboard } from "@/components/landing/HeroKeyboard";
 import { LessonFlow } from "@/components/landing/LessonFlow";
-import { OperatorGame } from "@/components/landing/OperatorGame";
 import { StartButton } from "@/components/landing/StartButton";
 import { TOTAL_LESSONS } from "@/lib/content";
 
@@ -9,18 +9,20 @@ const HEADING = "text-3xl font-extrabold tracking-tight text-balance sm:text-4xl
 
 export default function LandingPage() {
   return (
-    <div className="mx-auto grid max-w-6xl gap-24 px-4 pt-10 pb-24 sm:gap-32 sm:px-6 sm:pt-16">
-      <section className="grid items-center gap-10 lg:grid-cols-[1fr_27rem] lg:gap-16">
-        <div>
-          <h1 className="text-[clamp(2.75rem,1.75rem+4.5vw,5rem)] leading-[1.02] font-black tracking-[-0.03em] text-balance">
-            Learn JavaScript one key at a time
+    <div className="mx-auto grid max-w-6xl gap-24 px-4 pt-8 pb-24 sm:gap-32 sm:px-6 sm:pt-10">
+      <section>
+        <div className="mb-8 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1fr_21rem]">
+          <h1 className="text-[min(10.2vw,4.75rem)] leading-none font-black tracking-[-0.035em] whitespace-nowrap lg:text-[min(6vw,4.75rem)]">
+            Learn JavaScript <span className="block">one key at a time</span>
           </h1>
-          <p className="mt-6 max-w-md text-xl leading-relaxed text-soft">
-            {TOTAL_LESSONS} short lessons that play like a game. You write real code from day one, and it is free.
-          </p>
-          <StartButton className="mt-8 px-8 text-lg" />
+          <div className="grid justify-items-start gap-5">
+            <p className="text-lg leading-relaxed text-soft">
+              {TOTAL_LESSONS} short lessons that play like a game. You write real code from day one, and it is free.
+            </p>
+            <StartButton className="px-8 text-lg" />
+          </div>
         </div>
-        <OperatorGame />
+        <HeroKeyboard />
       </section>
 
       <section id="lesson" className="scroll-mt-32">
