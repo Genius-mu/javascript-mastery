@@ -16,7 +16,7 @@ export function AntdProvider({ children }: { children: React.ReactNode }) {
             colorWarning: "#ffffff",
             colorError: "#ff63f9",
             borderRadius: 9,
-            fontFamily: "Satoshi, 'Cabinet Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+            fontFamily: "'Rubik Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             colorBgBase: "#000000",
             colorTextBase: "#e2e2e2"
           },
