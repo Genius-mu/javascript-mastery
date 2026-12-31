@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CODA
 
-## Getting Started
+A free JavaScript course that plays like a game. There are 43 short lessons, each one a key on a keyboard.
 
-First, run the development server:
+Live site: https://mw-js.vercel.app
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## How a lesson works
+
+```mermaid
+flowchart LR
+  A[Read the idea] --> B[Run 3 examples] --> C[Answer 3 questions] --> D[Write the code] --> E[Collect reward]
+  C -- missed one --> F[Practice page]
+  E --> G[Next key unlocks]
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Rewards
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Reward | How to get it |
+| --- | --- |
+| XP | 20 per lesson, 5 per example run, 5 per right first answer, 10 for a perfect lesson |
+| Stars | 3 for no slips, 2 for one or two, otherwise 1. Opening the solution counts as two slips |
+| Gems | 10 per lesson, 5 for a perfect one, 15 for the daily goal, 50 for a unit chest |
+| Streak | Practise on days in a row. A freeze costs 60 gems and saves one missed day |
+| Badges | 12 to collect |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All the numbers are in `lib/game/rules.ts`.
 
-## Learn More
+## Run it
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm install
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Check it
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run check:lessons   # runs every example, quiz answer and solution
+npm test                # streaks, rewards, old progress import and the code runner
+npm run lint
+npm run typecheck
+```
 
-## Deploy on Vercel
+## Where things are
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Folder | What is in it |
+| --- | --- |
+| `lib/curriculum.ts` | Lesson text and exercises |
+| `lib/content` | Examples, quiz questions, challenge checks and keycaps |
+| `lib/game` | XP, streaks, gems, badges and saving |
+| `lib/runner` | Runs learner code in a Web Worker with a 2 second limit |
+| `components/lesson` | The five steps of a lesson |
+| `components/path` | The flow chart of lessons |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Add a question
+
+Open the right file in `lib/content/quiz`. Put the correct option first, because the site shuffles them. If the question asks what some code prints, set `prints: true` and `npm run check:lessons` will run the code to prove the answer.
+
+Progress is saved in the browser. There are no accounts and no database.
+
+## License
+
+MIT
