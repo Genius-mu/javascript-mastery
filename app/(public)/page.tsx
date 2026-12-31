@@ -23,12 +23,12 @@ export default function LandingPage() {
         <OperatorGame />
       </section>
 
-      <section id="lesson" className="scroll-mt-28">
+      <section id="lesson" className="scroll-mt-32">
         <h2 className={`${HEADING} mb-12`}>Every lesson follows the same path</h2>
         <LessonFlow />
       </section>
 
-      <section id="course" className="scroll-mt-28">
+      <section id="course" className="scroll-mt-32">
         <h2 className={HEADING}>Unlock the whole keyboard</h2>
         <p className="mt-3 mb-12 max-w-prose text-lg leading-relaxed text-soft">
           Each key is one lesson, and shows the piece of JavaScript you will learn to use.
@@ -36,7 +36,7 @@ export default function LandingPage() {
         <CourseBoard />
       </section>
 
-      <section id="faq" className="grid scroll-mt-28 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
+      <section id="faq" className="grid scroll-mt-32 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
         <div className="grid content-start justify-items-start gap-6">
           <h2 className={HEADING}>Before you start</h2>
           <StartButton />

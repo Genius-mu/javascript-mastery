@@ -2,6 +2,7 @@ const PATHS = {
   back: <path d="M15 5l-7 7 7 7" />,
   next: <path d="M9 5l7 7-7 7" />,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  menu: <path d="M4 7.5h16M4 12h16M4 16.5h16" />,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   play: <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />,
   reset: <path d="M4 5v5h5M4.6 10A8 8 0 1 1 4 13" />,
