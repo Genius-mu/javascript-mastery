@@ -233,6 +233,8 @@ body {
   color: #efe6f5;
   font: 400 0.9375rem/1.6 "JetBrains Mono Variable", ui-monospace, monospace;
   tab-size: 2;
+  /* Beginners should see the characters they have to type. */
+  font-variant-ligatures: none;
 }
 .code-surface code { font: inherit; }
 .code-editor { padding: 0; max-height: 30rem; }
@@ -246,6 +248,7 @@ body {
   background: transparent;
   font: inherit;
   letter-spacing: inherit;
+  font-variant-ligatures: inherit;
   white-space: pre;
   overflow: hidden;
 }
@@ -265,6 +268,7 @@ body {
 .tok-builtin { color: #ffa77a; }
 .tok-call { color: #82c9ff; }
 
+@layer components {
 /* Keycaps: the one shape used for anything you can press. Set --k to colour it. */
 .key {
   --k: var(--color-pink);
@@ -313,10 +317,12 @@ body {
   background: var(--k);
   color: #1b1026;
   font: 700 calc(var(--size) * 0.25) / 1 var(--font-mono);
+  font-variant-ligatures: none;
   white-space: nowrap;
   box-shadow:
     inset 0 0 0 calc(var(--size) * 0.05) color-mix(in oklab, var(--k) 82%, #12091b),
     0 calc(var(--size) * 0.1) 0 color-mix(in oklab, var(--k) 50%, #12091b);
+}
 }
 
 :focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
