@@ -253,5 +253,33 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
     0 6px 0 #120a1b,
     0 22px 40px -12px rgb(0 0 0 / 0.55);
 }
-.operator { --size: clamp(3.75rem, 16vw, 5.5rem); border: 0; font-size: calc(var(--size) * 0.42); transition: transform 70ms ease-out; }
-.operator:active, .operator[aria-pressed="true"] { transform: translateY(5px); }
+.hero-keys { display: flex; flex-wrap: wrap; gap: 0.875rem 0.5rem; }
+.hero-key {
+  --side: color-mix(in oklab, var(--k) 50%, #12091b);
+  flex: 1 1 3.25rem;
+  height: 3.25rem;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 12px;
+  background: var(--k);
+  color: #1b1026;
+  font: 700 1rem / 1 var(--font-mono);
+  font-variant-ligatures: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--k) 82%, #12091b), 0 7px 0 var(--side);
+  transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+  /* On arrival, one wave of key presses runs across the board. */
+  animation: key-wave 380ms ease-in-out calc(250ms + var(--i) * 28ms) 1;
+}
+.hero-key:active, .hero-key[aria-pressed="true"] {
+  transform: translateY(5px);
+  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--k) 82%, #12091b), 0 2px 0 var(--side);
+}
+.hero-key[data-choice] { outline: 3px solid var(--color-ink); outline-offset: 2px; }
+.hero-key:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+@keyframes key-wave { 50% { transform: translateY(6px); } }
+@media (min-width: 40rem) {
+  .hero-keys { gap: 1rem 0.75rem; }
+  .hero-key { flex-basis: 6rem; height: 4rem; border-radius: 14px; font-size: 1.25rem; }
+}
