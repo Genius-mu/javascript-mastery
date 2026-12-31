@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeEditor";
 import { getComprehensiveExplanation } from "@/lib/curriculum";
 import type { Lesson } from "@/lib/content";
+import { LessonNotes } from "./LessonNotes";
 import { StepFooter } from "./StepFooter";
 
 export function LearnStep({ lesson, onNext }: { lesson: Lesson; onNext: () => void }) {
@@ -41,6 +42,7 @@ export function LearnStep({ lesson, onNext }: { lesson: Lesson; onNext: () => vo
             See it on MDN (opens a new tab)
           </a>
         </details>
+        <LessonNotes lessonId={lesson.id} />
       </div>
       <StepFooter>
         <span className="text-soft">Next: three examples</span>
