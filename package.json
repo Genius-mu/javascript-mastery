@@ -9,7 +9,8 @@
     "lint": "eslint",
     "check:lessons": "node --experimental-strip-types --no-warnings scripts/check-lessons.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --no-warnings --test scripts/game.test.ts"
+    "test": "node --experimental-strip-types --no-warnings --test scripts/game.test.ts",
+    "build:static": "next build"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.2",

@@ -32,6 +32,14 @@ npm install
 npm run dev
 ```
 
+## Host it as a static site
+
+```bash
+npm run build:static    # puts the whole site in dist/
+```
+
+On Pxxl, pick **Vite (static site)**, set the build command to `npm run build:static` and the output folder to `dist`.
+
 ## Check it
 
 ```bash
