@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/rubik";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-import { LearningProvider } from "@/context/LearningContext";
-import { AntdProvider } from "@/components/AntdProvider";
 
 export const metadata: Metadata = {
   title: {
@@ -20,12 +18,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col m-0 p-0">
-        <LearningProvider>
-          <AntdProvider>{children}</AntdProvider>
-        </LearningProvider>
-      </body>
+    <html lang="en" className="antialiased">
+      <body>{children}</body>
     </html>
   );
 }
