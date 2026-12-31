@@ -440,3 +440,7 @@ body {
   header, footer, nav { display: none !important; }
   .certificate { print-color-adjust: exact; -webkit-print-color-adjust: exact; border: 4px solid #1b1026; }
 }
+
+/* Home page */
+.operator { --size: clamp(3.75rem, 16vw, 5.5rem); border: 0; font-size: calc(var(--size) * 0.42); transition: transform 70ms ease-out; }
+.operator:active, .operator[aria-pressed="true"] { transform: translateY(5px); }
