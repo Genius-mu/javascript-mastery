@@ -78,6 +78,7 @@ export function QuizStep({ question, label, seed, onNext }: QuizStepProps) {
                 className="key answer min-h-16 justify-start gap-4 text-left"
                 data-tone={color ? undefined : "quiet"}
                 data-down={option === picked}
+                data-result={checked ? (option === answer ? "right" : option === picked ? "wrong" : undefined) : undefined}
                 style={color ? ({ "--k": color } as React.CSSProperties) : undefined}
               >
                 <span aria-hidden="true" className="font-mono text-sm opacity-70">

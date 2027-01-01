@@ -343,3 +343,10 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 .lesson-steps .step-body { animation: step-in 320ms cubic-bezier(0.16, 1, 0.3, 1); --from: 48px; }
 .lesson-steps[data-back] .step-body { --from: -48px; }
 @keyframes step-in { from { opacity: 0; transform: translateX(var(--from)); } }
+
+/* Answers react: the right one bounces, a wrong one shakes its head */
+.key[data-result="right"] { animation: answer-right 480ms ease-out; }
+.key[data-result="wrong"] { animation: answer-wrong 420ms ease-in-out; }
+@keyframes answer-right { 0% { transform: translateY(4px); } 40% { transform: translateY(-10px); } 75% { transform: translateY(6px); } }
+@keyframes answer-wrong { 20%, 60% { transform: translate(-7px, 4px); } 40%, 80% { transform: translate(7px, 4px); } }
+.step-footer { transition: background-color 220ms, border-color 220ms; }

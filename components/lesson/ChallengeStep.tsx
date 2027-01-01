@@ -90,7 +90,7 @@ export function ChallengeStep({ lesson, onSolutionOpened, onDone }: ChallengeSte
                         ok ? "bg-mint text-night" : result ? "bg-red text-night" : "bg-raised"
                       }`}
                     >
-                      {result && <Icon name={ok ? "check" : "close"} className="size-4" />}
+                      {result && <Icon name={ok ? "check" : "close"} className="pop size-4" />}
                     </span>
                     <span>
                       {check.label}
