@@ -10,7 +10,7 @@ import { Icon } from "@/components/ui/Icon";
 export function LockedLesson({ lesson, onSkip }: { lesson: Lesson; onSkip: () => void }) {
   const next = getLesson(nextLessonId(useGame()) ?? 1);
   return (
-    <main className="grid min-h-dvh place-content-center justify-items-center gap-6 bg-night px-4 text-center text-ink">
+    <main className="grid min-h-dvh place-content-center justify-items-center gap-6 bg-page px-4 text-center text-ink">
       <span className="keycap [--k:var(--color-raised)] [--size:6rem] text-soft!">
         <Icon name="lock" className="size-9" />
       </span>

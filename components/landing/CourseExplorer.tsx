@@ -97,7 +97,7 @@ function UnitPanel({ unit, open, finished }: { unit: Unit; open: boolean; finish
                   {lesson.keycap}
                 </span>
                 <span className="min-w-0 leading-tight">{SHORT_TITLES[id]}</span>
-                {done && <Icon name="check" className="ml-auto size-4 text-mint" />}
+                {done && <Icon name="check" className="ml-auto size-4 text-good" />}
               </Link>
             </li>
           );

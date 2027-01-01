@@ -37,7 +37,7 @@ export function DailyGoal() {
             <li key={day} className="grid justify-items-center gap-1.5 text-xs">
               <span
                 className={`grid size-8 place-items-center rounded-lg ${
-                  active ? "bg-orange text-night" : frozen ? "bg-sky text-night" : "bg-raised"
+                  active ? "bg-orange text-on-key" : frozen ? "bg-sky text-on-key" : "bg-raised"
                 } ${day === now ? "outline-2 outline-offset-2 outline-ink" : ""}`}
               >
                 {active && <Icon name="flame" className="size-4" />}

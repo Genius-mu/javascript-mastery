@@ -57,7 +57,7 @@ export function ExampleStep({ example, number, wasRun, onRun, onNext }: ExampleS
         <Console result={result} running={running} />
       </div>
       <StepFooter>
-        <span className={wasRun ? "font-semibold text-yellow" : "text-soft"} role="status">
+        <span className={wasRun ? "font-semibold text-gold" : "text-soft"} role="status">
           {wasRun ? `+${XP.runExample} XP. Change something and run it again if you like.` : "Run it to earn XP"}
         </span>
         <button type="button" className="key w-full sm:w-auto" data-tone={wasRun ? undefined : "quiet"} onClick={onNext}>

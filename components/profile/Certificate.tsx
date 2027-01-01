@@ -50,7 +50,7 @@ export function Certificate() {
 
   return (
     <div className="mx-auto grid max-w-3xl gap-6">
-      <article className="certificate grid justify-items-center gap-6 rounded-3xl bg-ink px-6 py-12 text-center text-night sm:px-12">
+      <article className="certificate grid justify-items-center gap-6 rounded-3xl border border-line bg-panel px-6 py-12 text-center text-ink sm:px-12">
         <ul className="flex flex-wrap justify-center gap-2" aria-label="Units finished">
           {UNITS.map((unit) => (
             <li

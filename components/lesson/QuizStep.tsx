@@ -97,7 +97,7 @@ export function QuizStep({ question, label, seed, onNext }: QuizStepProps) {
         <div role="status" className="min-w-0 flex-1 basis-64">
           {checked && (
             <>
-              <p className={`text-lg font-bold ${correct ? "text-mint" : "text-red"}`}>
+              <p className={`text-lg font-bold ${correct ? "text-good" : "text-bad"}`}>
                 {correct ? "Correct" : "Not this time"}
               </p>
               <p className="leading-relaxed">{question.why}</p>

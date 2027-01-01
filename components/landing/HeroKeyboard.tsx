@@ -61,7 +61,7 @@ export function HeroKeyboard() {
           <p className="overflow-x-auto text-lg leading-relaxed whitespace-pre md:text-[1.375rem]">
             <Code text={puzzle.before} />
             <span
-              className="mx-0.5 inline-grid h-[1.5em] min-w-[2.6em] place-items-center rounded-lg px-2 align-middle font-semibold text-night transition-colors"
+              className="mx-0.5 inline-grid h-[1.5em] min-w-[2.6em] place-items-center rounded-lg px-2 align-middle font-semibold text-on-key transition-colors"
               style={{ background: key ? unitColor(unitOf(key.id).number) : "var(--color-raised)" }}
             >
               {key?.keycap}
@@ -70,7 +70,7 @@ export function HeroKeyboard() {
           </p>
           <p
             role="status"
-            className={`mt-1.5 min-h-[2.75em] font-sans leading-snug sm:min-h-[1.4em] ${solved ? "text-mint" : "text-soft"}`}
+            className={`mt-1.5 min-h-[2.75em] font-sans leading-snug sm:min-h-[1.4em] ${solved ? "text-good" : "text-soft"}`}
           >
             {message}
           </p>

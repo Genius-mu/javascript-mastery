@@ -85,10 +85,10 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
 
   return (
     <div
-      className="flex min-h-dvh flex-col bg-night text-ink"
+      className="flex min-h-dvh flex-col bg-page text-ink"
       style={{ "--unit": unitColor(unitOf(lesson.id).number) } as React.CSSProperties}
     >
-      <header className="sticky top-0 z-10 bg-night">
+      <header className="sticky top-0 z-10 bg-page">
         <div className="mx-auto flex w-full max-w-3xl items-center gap-2 px-2 py-3 sm:gap-4 sm:px-6">
           <Link
             href="/learn"

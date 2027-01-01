@@ -59,7 +59,7 @@ export function LearnHome() {
       {opened && <Confetti />}
       <Dialog open={Boolean(opened)} onClose={() => setOpened(null)} title={`Unit ${opened?.number ?? ""} chest`}>
         <p className="flex items-center gap-3 text-3xl font-bold">
-          <Icon name="gem" className="size-9 text-sky" /> +{GEMS.unitChest} gems
+          <Icon name="gem" className="size-9 text-link" /> +{GEMS.unitChest} gems
         </p>
         <p className="leading-relaxed text-soft">
           You finished every lesson in {opened?.title}. Spend gems on a streak freeze in your profile.

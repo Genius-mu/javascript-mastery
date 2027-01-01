@@ -4,9 +4,9 @@ interface StepFooterProps {
 }
 
 const TONES = {
-  plain: "border-line bg-night",
-  right: "border-mint bg-[#11302b]",
-  wrong: "border-red bg-[#3b1a30]"
+  plain: "border-line bg-page",
+  right: "border-good bg-[#c2efa4]",
+  wrong: "border-bad bg-[#ffd8c9]"
 };
 
 /** The action bar that stays at the bottom of every lesson step. */

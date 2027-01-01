@@ -7,7 +7,7 @@ interface MeterProps {
   className?: string;
 }
 
-export function Meter({ value, max, label, color = "var(--color-pink)", className = "" }: MeterProps) {
+export function Meter({ value, max, label, color = "var(--color-brand)", className = "" }: MeterProps) {
   const filled = Math.min(value, max);
   return (
     <div

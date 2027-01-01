@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Set up" };
 
 export default function StartPage() {
   return (
-    <main className="min-h-dvh bg-night px-4 py-6 text-ink sm:py-10">
+    <main className="min-h-dvh bg-page px-4 py-6 text-ink sm:py-10">
       <div className="mx-auto grid max-w-2xl gap-12">
         <Logo />
         <StartForm />

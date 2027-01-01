@@ -87,7 +87,7 @@ export function ChallengeStep({ lesson, onSolutionOpened, onDone }: ChallengeSte
                   <li key={check.label} className="flex items-start gap-3">
                     <span
                       className={`mt-0.5 grid size-6 shrink-0 place-items-center rounded-md ${
-                        ok ? "bg-mint text-night" : result ? "bg-red text-night" : "bg-raised"
+                        ok ? "bg-mint text-on-key" : result ? "bg-red text-on-key" : "bg-raised"
                       }`}
                     >
                       {result && <Icon name={ok ? "check" : "close"} className="pop size-4" />}
@@ -109,7 +109,7 @@ export function ChallengeStep({ lesson, onSolutionOpened, onDone }: ChallengeSte
       </div>
 
       <StepFooter tone={passed ? "right" : "plain"}>
-        <span role="status" className={passed ? "font-bold text-mint" : "text-soft"}>
+        <span role="status" className={passed ? "font-bold text-good" : "text-soft"}>
           {passed
             ? "All goals met"
             : result

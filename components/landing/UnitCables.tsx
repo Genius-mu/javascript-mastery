@@ -77,6 +77,7 @@ export function UnitCables() {
 
       <div className="relative -mt-1 grid justify-items-center gap-7">
         <span
+          data-tone={unit ? undefined : "brand"}
           className="keycap core-key [--size:7rem] sm:[--size:8.5rem]"
           style={unit ? ({ "--k": unitColor(unit.number) } as React.CSSProperties) : undefined}
         >

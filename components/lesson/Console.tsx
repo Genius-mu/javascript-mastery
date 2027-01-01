@@ -1,6 +1,6 @@
 import type { RunResult } from "@/lib/runner/execute";
 
-const COLORS = { log: "text-ink", warn: "text-yellow", error: "text-red" };
+const COLORS = { log: "text-ink", warn: "text-gold", error: "text-bad" };
 
 export function Console({ result, running }: { result: RunResult | null; running: boolean }) {
   return (
@@ -18,7 +18,7 @@ export function Console({ result, running }: { result: RunResult | null; running
               {line.text || " "}
             </p>
           ))}
-          {result.error && <p className="text-red">{result.error}</p>}
+          {result.error && <p className="text-bad">{result.error}</p>}
           {!result.error && result.logs.length === 0 && (
             <p className="text-soft">It ran, but nothing was printed. Add a console.log to see a value.</p>
           )}

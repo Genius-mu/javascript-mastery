@@ -105,7 +105,7 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
                     {record ? (
                       <Stars count={record.stars} />
                     ) : isNext ? (
-                      <span className="font-bold" style={{ color }}>
+                      <span className="font-bold">
                         Start here
                       </span>
                     ) : (
@@ -134,7 +134,7 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
                 {chestOpened ? "Chest opened" : chestReady ? "Open chest" : "Unit chest"}
               </span>
               <span className="flex h-5 items-center gap-1 text-sm text-soft">
-                <Icon name="gem" className="size-4 text-sky" /> 50
+                <Icon name="gem" className="size-4 text-link" /> 50
               </span>
             </button>
           </li>

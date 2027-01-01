@@ -38,7 +38,7 @@ export function LearnStep({ lesson, onNext }: { lesson: Lesson; onNext: () => vo
             Read the longer explanation
           </summary>
           <p className="pt-2 leading-relaxed text-soft">{getComprehensiveExplanation(lesson)}</p>
-          <a href={lesson.docsLink} target="_blank" rel="noreferrer" className="mt-3 inline-block py-2 text-sky underline underline-offset-4">
+          <a href={lesson.docsLink} target="_blank" rel="noreferrer" className="mt-3 inline-block py-2 text-link underline underline-offset-4">
             See it on MDN (opens a new tab)
           </a>
         </details>
