@@ -2,16 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { FloatingBar } from "@/components/ui/FloatingBar";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
+import { NavTrack } from "@/components/ui/NavTrack";
 import { levelFor } from "@/lib/game/rules";
 import { currentStreak } from "@/lib/game/state";
 import { today, useGame } from "@/lib/game/store";
 
-const NAV: { href: string; label: string; icon: IconName; color: string }[] = [
-  { href: "/learn", label: "Learn", icon: "path", color: "var(--color-pink)" },
-  { href: "/practice", label: "Practice", icon: "practice", color: "var(--color-yellow)" },
-  { href: "/profile", label: "Profile", icon: "user", color: "var(--color-sky)" }
+const NAV: { href: string; label: string; icon: IconName }[] = [
+  { href: "/learn", label: "Learn", icon: "path" },
+  { href: "/practice", label: "Practice", icon: "practice" },
+  { href: "/profile", label: "Profile", icon: "user" }
 ];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -40,38 +42,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-dvh bg-night pb-24 text-ink md:pb-0">
-      <header className="sticky top-3 z-20 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-4xl sm:top-4 sm:mt-4">
-        <div className="keyboard-case flex items-center justify-between gap-2 rounded-[20px] p-2 pb-3 sm:gap-4">
-          <span className="pl-2">
+      <FloatingBar>
+        <div className="grid grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+          <span className="justify-self-start pl-1.5">
             <Logo />
           </span>
-          <nav aria-label="Main" className="hidden gap-2 md:flex">
-            {NAV.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  data-down={active}
-                  data-tone={active ? undefined : "quiet"}
-                  className="key min-h-11 rounded-[10px] px-4 text-[0.9375rem]"
-                  style={active ? ({ "--k": item.color } as React.CSSProperties) : undefined}
-                >
-                  <Icon name={item.icon} />
-                  {item.label}
-                  {item.href === "/practice" && <MissedCount count={state.missed.length} />}
-                </Link>
-              );
-            })}
-          </nav>
-          <dl className="flex min-h-11 items-center gap-3 pr-2 font-bold sm:gap-5 sm:pr-3">
+          <NavTrack
+            items={NAV.map((item) => ({
+              ...item,
+              active: pathname === item.href,
+              current: "page",
+              before: <Icon name={item.icon} className="size-[1.125rem]" />,
+              after: item.href === "/practice" && <MissedCount count={state.missed.length} />
+            }))}
+          />
+          <dl className="flex min-h-10 items-center gap-3 justify-self-end pr-2 font-semibold sm:gap-5 sm:pr-3">
             <Stat icon="flame" color="text-orange" label="Day streak" value={currentStreak(state, today())} />
             <Stat icon="gem" color="text-sky" label="Gems" value={state.gems} />
             <Stat icon="bolt" color="text-yellow" label="Level" value={levelFor(state.xp).level} />
           </dl>
         </div>
-      </header>
+      </FloatingBar>
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">{children}</main>
       <nav
         aria-label="Main"
