@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Stars } from "@/components/rewards/Stars";
 import { Icon } from "@/components/ui/Icon";
+import { InView } from "@/components/ui/InView";
 import { Meter } from "@/components/ui/Meter";
 import { type Unit, getLesson } from "@/lib/content";
 import { SHORT_TITLES, unitColor } from "@/lib/content/look";
@@ -48,6 +49,7 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
       "data-turn-lg": large.turn,
       "data-passed": passed || undefined,
       style: {
+        "--i": index,
         "--col": small.column,
         "--row": small.row,
         "--col-lg": large.column,
@@ -75,67 +77,69 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
         </div>
       </div>
 
-      <ol className="flow">
-        {unit.lessonIds.map((id, index) => {
-          const lesson = getLesson(id)!;
-          const record = state.lessons[id];
-          const open = isUnlocked(state, id);
-          const isNext = id === next;
-          return (
-            <li key={id} className="flow-cell" {...cell(index, Boolean(record))}>
-              <Link
-                href={`/learn/day/${id}`}
-                className="flow-link"
-                aria-label={`Day ${id}: ${lesson.title}${record ? `, ${record.stars} of 3 stars` : open ? "" : ", locked"}`}
-              >
-                <span
-                  className={`keycap path-key ${isNext ? "path-next" : ""}`}
-                  data-locked={!open || undefined}
-                  data-long={lesson.keycap.length > 4 || undefined}
+      <InView amount={0.1}>
+        <ol className="flow">
+          {unit.lessonIds.map((id, index) => {
+            const lesson = getLesson(id)!;
+            const record = state.lessons[id];
+            const open = isUnlocked(state, id);
+            const isNext = id === next;
+            return (
+              <li key={id} className="flow-cell" {...cell(index, Boolean(record))}>
+                <Link
+                  href={`/learn/day/${id}`}
+                  className="flow-link"
+                  aria-label={`Day ${id}: ${lesson.title}${record ? `, ${record.stars} of 3 stars` : open ? "" : ", locked"}`}
                 >
-                  {lesson.keycap}
-                </span>
-                <span className={`text-sm leading-tight ${open ? "font-semibold" : "text-soft"}`}>
-                  {SHORT_TITLES[id]}
-                </span>
-                <span className="flex h-5 items-center text-sm">
-                  {record ? (
-                    <Stars count={record.stars} />
-                  ) : isNext ? (
-                    <span className="font-bold" style={{ color }}>
-                      Start here
-                    </span>
-                  ) : (
-                    !open && <Icon name="lock" className="size-4 text-soft" />
-                  )}
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-        <li className="flow-cell" {...cell(total, false)}>
-          <button
-            type="button"
-            className="flow-link cursor-pointer disabled:cursor-default"
-            disabled={!chestReady}
-            onClick={() => onOpenChest(unit)}
-          >
-            <span
-              className={`keycap path-key ${chestReady ? "path-next" : ""}`}
-              data-locked={(!chestReady && !chestOpened) || undefined}
-              style={{ "--k": "var(--color-yellow)" } as React.CSSProperties}
+                  <span
+                    className={`keycap path-key ${isNext ? "path-next" : ""}`}
+                    data-locked={!open || undefined}
+                    data-long={lesson.keycap.length > 4 || undefined}
+                  >
+                    {lesson.keycap}
+                  </span>
+                  <span className={`text-sm leading-tight ${open ? "font-semibold" : "text-soft"}`}>
+                    {SHORT_TITLES[id]}
+                  </span>
+                  <span className="flex h-5 items-center text-sm">
+                    {record ? (
+                      <Stars count={record.stars} />
+                    ) : isNext ? (
+                      <span className="font-bold" style={{ color }}>
+                        Start here
+                      </span>
+                    ) : (
+                      !open && <Icon name="lock" className="size-4 text-soft" />
+                    )}
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+          <li className="flow-cell" {...cell(total, false)}>
+            <button
+              type="button"
+              className="flow-link cursor-pointer disabled:cursor-default"
+              disabled={!chestReady}
+              onClick={() => onOpenChest(unit)}
             >
-              <Icon name={chestOpened ? "check" : "chest"} className="size-[45%]" />
-            </span>
-            <span className={`text-sm leading-tight ${chestReady || chestOpened ? "font-semibold" : "text-soft"}`}>
-              {chestOpened ? "Chest opened" : chestReady ? "Open chest" : "Unit chest"}
-            </span>
-            <span className="flex h-5 items-center gap-1 text-sm text-soft">
-              <Icon name="gem" className="size-4 text-sky" /> 50
-            </span>
-          </button>
-        </li>
-      </ol>
+              <span
+                className={`keycap path-key ${chestReady ? "path-next" : ""}`}
+                data-locked={(!chestReady && !chestOpened) || undefined}
+                style={{ "--k": "var(--color-yellow)" } as React.CSSProperties}
+              >
+                <Icon name={chestOpened ? "check" : "chest"} className="size-[45%]" />
+              </span>
+              <span className={`text-sm leading-tight ${chestReady || chestOpened ? "font-semibold" : "text-soft"}`}>
+                {chestOpened ? "Chest opened" : chestReady ? "Open chest" : "Unit chest"}
+              </span>
+              <span className="flex h-5 items-center gap-1 text-sm text-soft">
+                <Icon name="gem" className="size-4 text-sky" /> 50
+              </span>
+            </button>
+          </li>
+        </ol>
+      </InView>
     </section>
   );
 }

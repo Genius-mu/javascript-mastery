@@ -350,3 +350,15 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 @keyframes answer-right { 0% { transform: translateY(4px); } 40% { transform: translateY(-10px); } 75% { transform: translateY(6px); } }
 @keyframes answer-wrong { 20%, 60% { transform: translate(-7px, 4px); } 40%, 80% { transform: translate(7px, 4px); } }
 .step-footer { transition: background-color 220ms, border-color 220ms; }
+
+/* The path: keys lift under the pointer, the next one asks to be pressed, a full chest rattles */
+.flow-link:hover:not(:disabled) .path-key { transform: translateY(-4px); }
+.flow-link:active:not(:disabled) .path-key { transform: translateY(4px); }
+.path-next { animation: next-key 2.4s ease-in-out infinite; }
+.flow-link:hover .path-next, .flow-link:focus-visible .path-next { animation: none; }
+@keyframes next-key { 0%, 55%, 100% { transform: none; } 70% { transform: translateY(6px); } 85% { transform: translateY(-3px); } }
+button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite; }
+@keyframes chest-rattle { 0%, 60%, 100% { rotate: 0deg; } 68%, 84% { rotate: -6deg; } 76%, 92% { rotate: 6deg; } }
+[data-view="waiting"] .flow-cell { opacity: 0; }
+[data-view="seen"] .flow-cell { animation: cell-in 300ms ease-out calc(var(--i) * 45ms) backwards; }
+@keyframes cell-in { from { opacity: 0; } }
