@@ -2,7 +2,8 @@
  * Runs every example, quiz snippet and challenge in the course.
  * Usage: npm run check:lessons
  */
-import { LESSONS } from "../lib/content/index.ts";
+import { LESSONS, UNITS } from "../lib/content/index.ts";
+import { UNIT_OUTCOMES } from "../lib/content/outcomes.ts";
 import { tokenize } from "../lib/highlight.ts";
 import { execute } from "../lib/runner/execute.ts";
 
@@ -52,6 +53,14 @@ for (const lesson of LESSONS) {
   });
   const untouched = execute(lesson.exercise.starterCode, tests);
   if (untouched.results.every(Boolean)) report("the starter code already passes every check");
+}
+
+for (const unit of UNITS) {
+  const outcome = UNIT_OUTCOMES[unit.number];
+  const run = execute(outcome?.code ?? "");
+  if (run.error || run.logs[0]?.text !== outcome?.prints) {
+    problems.push(`Unit ${unit.number}: the sample prints "${run.logs[0]?.text ?? run.error}"`);
+  }
 }
 
 console.log(`${LESSONS.length} lessons, ${examples} examples, ${questions} questions checked.`);
