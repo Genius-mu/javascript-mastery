@@ -32,7 +32,7 @@ export function Faq() {
   return (
     <div className="border-t-2 border-line">
       {QUESTIONS.map((item) => (
-        <details key={item.q} name="faq" className="group border-b-2 border-line">
+        <details key={item.q} name="faq" className="faq group border-b-2 border-line">
           <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
             {item.q}
             <Icon name="next" className="size-5 rotate-90 text-soft transition-transform group-open:-rotate-90" />
