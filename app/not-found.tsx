@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="grid min-h-dvh place-content-center justify-items-center gap-6 bg-night px-4 text-center text-ink">
-      <span className="keycap [--size:7rem] text-base!">
+    <main className="grid min-h-dvh place-content-center justify-items-center gap-6 bg-page px-4 text-center text-ink">
+      <span data-tone="brand" className="keycap [--size:7rem] text-base!">
         undefined
       </span>
       <div>
