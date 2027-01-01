@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { CourseBoard } from "@/components/landing/CourseBoard";
 import { Faq } from "@/components/landing/Faq";
 import { HeroKeyboard } from "@/components/landing/HeroKeyboard";
@@ -6,21 +7,24 @@ import { StartButton } from "@/components/landing/StartButton";
 import { UnitCables } from "@/components/landing/UnitCables";
 import { TOTAL_LESSONS } from "@/lib/content";
 
-const HEADING = "text-3xl font-extrabold tracking-tight text-balance sm:text-4xl";
+const HEADING = "text-3xl font-bold tracking-[-0.03em] text-balance sm:text-[2.75rem] sm:leading-[1.1]";
 
 export default function LandingPage() {
   return (
-    <div className="mx-auto grid max-w-6xl gap-24 px-4 pt-8 pb-24 sm:gap-32 sm:px-6 sm:pt-10">
+    <div className="mx-auto grid max-w-6xl gap-24 px-4 pt-10 pb-24 sm:gap-36 sm:px-6 sm:pt-14">
       <section>
-        <div className="mb-8 grid items-end gap-x-12 gap-y-6 lg:grid-cols-[1fr_21rem]">
-          <h1 className="text-[min(10.2vw,4.75rem)] leading-none font-black tracking-[-0.035em] whitespace-nowrap lg:text-[min(6vw,4.75rem)]">
+        <div className="mx-auto mb-10 grid max-w-3xl justify-items-center text-center sm:mb-12">
+          <h1 className="text-[clamp(1.9rem,9.6vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.04em]">
             Learn JavaScript <span className="block">one key at a time</span>
           </h1>
-          <div className="grid justify-items-start gap-5">
-            <p className="text-lg leading-relaxed text-soft">
-              {TOTAL_LESSONS} short lessons that play like a game. You write real code from day one, and it is free.
-            </p>
-            <StartButton className="px-8 text-lg" />
+          <p className="mt-5 max-w-[34rem] text-lg leading-relaxed text-balance text-soft sm:text-xl">
+            {TOTAL_LESSONS} short lessons that play like a game. You write real code from day one, and it is free.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <StartButton className="px-7" />
+            <Link href="/#course" className="key px-7" data-tone="quiet">
+              See the lessons
+            </Link>
           </div>
         </div>
         <HeroKeyboard />
