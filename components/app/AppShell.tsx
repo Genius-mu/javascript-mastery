@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-dvh bg-night pb-24 text-ink md:pb-0">
       <header className="sticky top-3 z-20 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-4xl sm:top-4 sm:mt-4">
-        <div className="keyboard-case flex items-center justify-between gap-4 rounded-[20px] p-2 pb-3">
+        <div className="keyboard-case flex items-center justify-between gap-2 rounded-[20px] p-2 pb-3 sm:gap-4">
           <span className="pl-2">
             <Logo />
           </span>
@@ -65,7 +65,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               );
             })}
           </nav>
-          <dl className="flex min-h-11 items-center gap-4 pr-3 font-bold sm:gap-5">
+          <dl className="flex min-h-11 items-center gap-3 pr-2 font-bold sm:gap-5 sm:pr-3">
             <Stat icon="flame" color="text-orange" label="Day streak" value={currentStreak(state, today())} />
             <Stat icon="gem" color="text-sky" label="Gems" value={state.gems} />
             <Stat icon="bolt" color="text-yellow" label="Level" value={levelFor(state.xp).level} />

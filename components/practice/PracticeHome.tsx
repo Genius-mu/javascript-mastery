@@ -47,7 +47,7 @@ export function PracticeHome() {
       setRound(null);
     };
     return (
-      <div className="-my-8 flex min-h-[calc(100dvh-10rem)] flex-col sm:-my-10 md:min-h-[calc(100dvh-5rem)]">
+      <div className="-my-8 flex min-h-[calc(100dvh-10rem)] flex-col sm:-my-10 md:min-h-[calc(100dvh-6.5rem)]">
         <Meter
           value={round.position}
           max={round.keys.length}
