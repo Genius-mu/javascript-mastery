@@ -1,17 +1,5 @@
-import Link from "next/link";
+import { SiteFooter } from "@/components/landing/SiteFooter";
 import { SiteHeader } from "@/components/landing/SiteHeader";
-import { Logo } from "@/components/ui/Logo";
-
-const COURSE_LINKS = [
-  { href: "/learn", label: "Your path" },
-  { href: "/practice", label: "Practice" },
-  { href: "/certificate", label: "Certificate" }
-];
-const SITE_LINKS = [
-  { href: "/terms", label: "Terms" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "https://github.com/Genius-mu/javascript-mastery", label: "Source on GitHub" }
-];
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -20,32 +8,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
 
       <main className="flex-1">{children}</main>
 
-      <footer className="border-t-2 border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-10 px-4 py-12 sm:px-6">
-          <div className="grid content-start gap-4">
-            <Logo />
-            <p className="text-soft">
-              Built by{" "}
-              <a href="https://github.com/Genius-mu" className="text-ink underline underline-offset-4">
-                Mustapha Adegbite
-              </a>
-            </p>
-          </div>
-          <div className="flex gap-12 sm:gap-20">
-            {[COURSE_LINKS, SITE_LINKS].map((links, index) => (
-              <ul key={index} className="grid content-start gap-1">
-                {links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="inline-block py-1.5 text-soft hover:text-ink">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }
