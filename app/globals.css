@@ -4,12 +4,12 @@
   --font-sans: "Rubik Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --color-night: #1b1026;
-  --color-panel: #281937;
-  --color-raised: #3a264f;
-  --color-line: #4c3563;
+  --color-night: #130b1b;
+  --color-panel: #1e142a;
+  --color-raised: #2f2141;
+  --color-line: #3c2c50;
   --color-ink: #fbf3ff;
-  --color-soft: #cdbcda;
+  --color-soft: #b9a9c6;
 
   --color-pink: #ff63f9;
   --color-yellow: #ffd43b;
@@ -29,14 +29,19 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   margin: 0;
   padding: 1rem;
   overflow: auto;
-  background: #120a1b;
+  background: #0c0612;
   border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
   color: #efe6f5;
   font: 400 0.9375rem/1.6 "JetBrains Mono Variable", ui-monospace, monospace;
   tab-size: 2;
-  /* Beginners should see the characters they have to type. */
-  font-variant-ligatures: none;
 }
+/*
+ * Show => and === as the characters you type, never joined into one symbol.
+ * Kept in its own rule: beside a "font" shorthand the CSS optimiser moves the
+ * shorthand last, which switches joining back on.
+ */
+.code-surface, .code-surface *, button.hero-key, .keycap { font-variant-ligatures: none !important; }
 .code-surface code { font: inherit; }
 .code-editor { padding: 0; max-height: 30rem; }
 .code-editor:focus-within { outline: 3px solid #ff63f9; outline-offset: 2px; }
@@ -49,7 +54,6 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   background: transparent;
   font: inherit;
   letter-spacing: inherit;
-  font-variant-ligatures: inherit;
   white-space: pre;
   overflow: hidden;
 }
@@ -91,13 +95,14 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   text-decoration: none;
   cursor: pointer;
   user-select: none;
-  box-shadow: 0 5px 0 var(--side);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--side);
   transition: transform 70ms ease-out, box-shadow 70ms ease-out, background-color 120ms;
 }
 .key:hover { background: color-mix(in oklab, var(--k) 88%, white); }
 .key:active,
-.key[data-down="true"] { transform: translateY(4px); box-shadow: 0 1px 0 var(--side); }
+.key[data-down="true"] { transform: translateY(3px); box-shadow: 0 1px 0 var(--side); }
 .key[data-tone="quiet"] { --k: var(--color-raised); color: var(--color-ink); }
+.key[data-tone="quiet"], .key:disabled { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 0 var(--side); }
 .key:disabled,
 .key[aria-disabled="true"] {
   --k: var(--color-raised);
@@ -115,14 +120,13 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   height: var(--size);
   padding: 0 0.25rem;
   border-radius: calc(var(--size) * 0.2);
-  background: var(--k);
+  background: linear-gradient(color-mix(in oklab, var(--k) 86%, white), var(--k) 55%);
   color: #1b1026;
   font: 700 calc(var(--size) * 0.25) / 1 var(--font-mono);
-  font-variant-ligatures: none;
   white-space: nowrap;
   box-shadow:
-    inset 0 0 0 calc(var(--size) * 0.05) color-mix(in oklab, var(--k) 82%, #12091b),
-    0 calc(var(--size) * 0.1) 0 color-mix(in oklab, var(--k) 50%, #12091b);
+    inset 0 1px 0 rgb(255 255 255 / 0.55),
+    0 calc(var(--size) * 0.075) 0 color-mix(in oklab, var(--k) 52%, #12091b);
 }
 /* Legends such as "delete" need smaller letters to fit. */
 .keycap[data-long] { font-size: calc(var(--size) * 0.2); }
@@ -245,44 +249,109 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   .certificate { print-color-adjust: exact; -webkit-print-color-adjust: exact; border: 4px solid #1b1026; }
 }
 
-/* Home page */
-/* The body that keys sit in: used by the floating header and the big keyboard. */
-.keyboard-case {
-  background: #311f43;
-  box-shadow:
-    inset 0 2px 0 #4c3563,
-    0 6px 0 #120a1b,
-    0 22px 40px -12px rgb(0 0 0 / 0.55);
+/* Header: a slim bar that never runs the full width */
+.floating-bar {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 20;
+  width: calc(100% - 1.5rem);
+  max-width: 69rem;
+  margin: 0.75rem auto 0;
+  padding: 0.5rem;
+  border: 1px solid rgb(255 255 255 / 0.07);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.025);
+  transition: max-width 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms, border-color 240ms, box-shadow 240ms;
 }
-.hero-keys { display: flex; flex-wrap: wrap; gap: 0.875rem 0.5rem; }
-.hero-key {
-  --side: color-mix(in oklab, var(--k) 50%, #12091b);
-  flex: 1 1 3.25rem;
-  height: 3.25rem;
-  padding: 0 0.375rem;
+.floating-bar[data-scrolled="true"], .floating-bar:has([aria-expanded="true"]) {
+  max-width: 50rem;
+  border-color: rgb(255 255 255 / 0.1);
+  background: rgb(30 20 42 / 0.82);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.7);
+}
+.nav-track { position: relative; align-items: center; }
+.nav-track::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: var(--w, 0);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 0.09);
+  opacity: 0;
+  transform: translateX(var(--x, 0));
+  transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), width 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms;
+}
+.nav-track[data-lit="true"]::before { opacity: 1; }
+.nav-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 10px;
+  color: var(--color-soft);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 160ms;
+}
+.nav-link:hover, .nav-link[aria-current] { color: var(--color-ink); }
+
+/* Home page keyboard: dark keys, and only the ones that matter light up */
+.board {
+  padding: 0.75rem;
+  border-radius: 24px;
+  background: linear-gradient(#2b1d3b, #1c1228);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05),
+    0 10px 0 -2px #0b0510,
+    0 60px 90px -40px rgb(255 99 249 / 0.28);
+}
+.board-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
+.board-row { display: contents; }
+.board-blank { display: none; }
+.hero-key, .board-blank, .space-key {
+  height: 3rem;
   border: 0;
-  border-radius: 12px;
-  background: var(--k);
-  color: #1b1026;
-  font: 700 1rem / 1 var(--font-mono);
-  font-variant-ligatures: none;
+  border-radius: 10px;
+  background: linear-gradient(#3b2b4f, #30223f 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 4px 0 #120a1a;
+}
+.hero-key {
+  min-width: 0;
+  padding: 0;
+  color: color-mix(in oklab, var(--k) 78%, white);
+  font: 600 0.9375rem / 1 var(--font-mono);
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--k) 82%, #12091b), 0 7px 0 var(--side);
-  transition: transform 70ms ease-out, box-shadow 70ms ease-out;
-  /* On arrival, one wave of key presses runs across the board. */
-  animation: key-wave 380ms ease-in-out calc(250ms + var(--i) * 28ms) 1;
+  transition: transform 80ms ease-out, box-shadow 80ms ease-out, background-color 200ms, color 200ms;
+  /* On arrival, one wave of light runs across the board. */
+  animation: key-wave 620ms ease-out calc(300ms + var(--i) * 32ms) 1;
 }
-.hero-key:active, .hero-key[aria-pressed="true"] {
-  transform: translateY(5px);
-  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--k) 82%, #12091b), 0 2px 0 var(--side);
+.hero-key[data-long] { font-size: 0.75rem; }
+.hero-key:hover { color: white; }
+.hero-key[data-choice], .hero-key[aria-pressed="true"] {
+  background: linear-gradient(color-mix(in oklab, var(--k) 84%, white), var(--k) 55%);
+  color: #1b1026;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 0 color-mix(in oklab, var(--k) 52%, #12091b), 0 0 28px -4px color-mix(in oklab, var(--k) 60%, transparent);
 }
-.hero-key[data-choice] { outline: 3px solid var(--color-ink); outline-offset: 2px; }
-.hero-key:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
-@keyframes key-wave { 50% { transform: translateY(6px); } }
-@media (min-width: 40rem) {
-  .hero-keys { gap: 1rem 0.75rem; }
-  .hero-key { flex-basis: 6rem; height: 4rem; border-radius: 14px; font-size: 1.25rem; }
+.hero-key:active, .hero-key[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 #120a1a; }
+.hero-key:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+@keyframes key-wave { 35% { background: var(--k); color: #1b1026; transform: translateY(3px); } }
+.space-key { display: grid; place-items: center; grid-column: 1 / -1; color: var(--color-soft); font-size: 0.9375rem; }
+.board-row .key { grid-column: 1 / -1; min-height: 3rem; border-radius: 10px; }
+@media (min-width: 48rem) {
+  .board { padding: 1.125rem; border-radius: 28px; }
+  .board-keys { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .board-row { display: flex; gap: 0.625rem; }
+  .board-blank { display: block; flex: var(--grow) 1 0; }
+  .hero-key { flex: 1 1 0; font-size: 1.0625rem; }
+  .hero-key[data-long] { font-size: 0.9375rem; }
+  .hero-key, .board-blank, .space-key { height: 3.625rem; border-radius: 12px; }
+  .space-key, .board-row .key { flex: 5.4 1 0; height: 3.625rem; border-radius: 12px; }
 }
 
 /* Cables from each unit to the CODA key */
