@@ -133,6 +133,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -283,3 +284,34 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   .hero-keys { gap: 1rem 0.75rem; }
   .hero-key { flex-basis: 6rem; height: 4rem; border-radius: 14px; font-size: 1.25rem; }
 }
+
+/* Cables from each unit to the CODA key */
+.cable-line { stroke: color-mix(in oklab, var(--k) 45%, var(--color-night)); stroke-linecap: round; stroke-dasharray: 1; transition: stroke 200ms, opacity 200ms; }
+.cable-pulse {
+  stroke: color-mix(in oklab, var(--k) 70%, white);
+  stroke-linecap: round;
+  stroke-dasharray: 0.07 1.2;
+  stroke-dashoffset: 0.08;
+  animation: cable-pulse 2.8s linear calc(1.5s + var(--i) * 0.45s) infinite;
+  transition: opacity 200ms;
+}
+.cable[data-dim] .cable-line { opacity: 0.3; }
+.cable[data-dim] .cable-pulse { opacity: 0; }
+.cable:not([data-dim]) .cable-line { stroke: color-mix(in oklab, var(--k) 60%, var(--color-night)); }
+@keyframes cable-pulse { to { stroke-dashoffset: -1.19; } }
+
+.cable-key { position: relative; z-index: 1; transition: transform 160ms ease-out; }
+.cable-key:hover { transform: translateY(-4px); }
+.cable-key:active { transform: translateY(4px); }
+.core-key { transition: background-color 200ms; }
+
+/* Waiting off screen, then played once when scrolled to */
+[data-view="waiting"] .cable-key,
+[data-view="waiting"] .core-key { opacity: 0; }
+[data-view="waiting"] .cable-line { stroke-dashoffset: 1; }
+[data-view="waiting"] .cable-pulse { animation: none; }
+[data-view="seen"] .cable-key { animation: key-drop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 70ms) backwards; }
+[data-view="seen"] .cable-line { animation: cable-draw 900ms ease-in-out calc(300ms + var(--i) * 70ms) backwards; }
+[data-view="seen"] .core-key { animation: key-drop 460ms cubic-bezier(0.2, 1.6, 0.4, 1) 1150ms backwards; }
+@keyframes key-drop { from { opacity: 0; transform: translateY(-28px); } }
+@keyframes cable-draw { from { stroke-dashoffset: 1; } }

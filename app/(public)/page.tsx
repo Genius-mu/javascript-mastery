@@ -3,6 +3,7 @@ import { Faq } from "@/components/landing/Faq";
 import { HeroKeyboard } from "@/components/landing/HeroKeyboard";
 import { LessonFlow } from "@/components/landing/LessonFlow";
 import { StartButton } from "@/components/landing/StartButton";
+import { UnitCables } from "@/components/landing/UnitCables";
 import { TOTAL_LESSONS } from "@/lib/content";
 
 const HEADING = "text-3xl font-extrabold tracking-tight text-balance sm:text-4xl";
@@ -28,6 +29,13 @@ export default function LandingPage() {
       <section id="lesson" className="scroll-mt-32">
         <h2 className={`${HEADING} mb-12`}>Every lesson follows the same path</h2>
         <LessonFlow />
+      </section>
+
+      <section aria-labelledby="units">
+        <h2 id="units" className={`${HEADING} mb-12 text-center`}>
+          Six units, wired together
+        </h2>
+        <UnitCables />
       </section>
 
       <section id="course" className="scroll-mt-32">
