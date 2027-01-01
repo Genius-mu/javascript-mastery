@@ -76,7 +76,7 @@ export function PracticeHome() {
 
       {lastRound && (
         <p role="status" className="flex items-center gap-3 rounded-2xl bg-panel p-5 text-lg">
-          <Icon name="bolt" className="size-7 text-yellow" />
+          <Icon name="bolt" className="size-7 gilded" />
           <span>
             You fixed {lastRound.fixed} of {lastRound.total} and earned {lastRound.xp} XP.
           </span>

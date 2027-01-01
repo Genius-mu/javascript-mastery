@@ -30,14 +30,14 @@ export function RewardStep({ lesson, reward, badges }: RewardStepProps) {
   const next = nextLessonId(state);
 
   const earned: { icon: IconName; color: string; value: number; sign?: string; label: string }[] = [
-    { icon: "bolt", color: "text-yellow", value: reward.xp, sign: "+", label: "XP" }
+    { icon: "bolt", color: "gilded", value: reward.xp, sign: "+", label: "XP" }
   ];
   if (reward.gems > 0) {
-    earned.push({ icon: "gem", color: "text-sky", value: reward.gems, sign: "+", label: "gems" });
+    earned.push({ icon: "gem", color: "text-link", value: reward.gems, sign: "+", label: "gems" });
   }
   earned.push({
     icon: "flame",
-    color: "text-orange",
+    color: "text-flame",
     value: state.streak,
     label: "day streak"
   });
@@ -81,7 +81,7 @@ export function RewardStep({ lesson, reward, badges }: RewardStepProps) {
               {needed - into} XP to level {level + 1}
             </span>
           </div>
-          <Meter value={into} max={needed} label={`Progress to level ${level + 1}`} color="var(--color-yellow)" />
+          <Meter value={into} max={needed} label={`Progress to level ${level + 1}`} color="var(--color-brand)" />
         </div>
 
         {news.map((line) => (

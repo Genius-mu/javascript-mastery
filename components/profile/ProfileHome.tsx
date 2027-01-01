@@ -35,7 +35,7 @@ export function ProfileHome() {
                 {into} / {needed} XP
               </span>
             </div>
-            <Meter value={into} max={needed} label={`Progress to level ${level + 1}`} color="var(--color-yellow)" />
+            <Meter value={into} max={needed} label={`Progress to level ${level + 1}`} color="var(--color-brand)" />
           </div>
           <dl className="grid gap-3">
             {facts.map(([label, value]) => (
