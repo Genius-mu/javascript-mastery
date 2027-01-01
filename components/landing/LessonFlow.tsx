@@ -2,7 +2,7 @@ import { Icon, type IconName } from "@/components/ui/Icon";
 import { InView } from "@/components/ui/InView";
 
 const STEPS: { icon: IconName; color: string; title: string; detail: string }[] = [
-  { icon: "bulb", color: "pink", title: "Read the idea", detail: "One small topic, explained in a minute or two." },
+  { icon: "bulb", color: "coral", title: "Read the idea", detail: "One small topic, explained in a minute or two." },
   { icon: "play", color: "yellow", title: "Run three examples", detail: "Real code you can change and run again." },
   { icon: "check", color: "mint", title: "Answer three questions", detail: "Each answer tells you why it is right." },
   { icon: "bolt", color: "sky", title: "Write the code", detail: "Your code is checked goal by goal." },

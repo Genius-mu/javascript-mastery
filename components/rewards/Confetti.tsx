@@ -1,4 +1,4 @@
-const COLORS = ["pink", "yellow", "mint", "sky", "orange", "violet"];
+const COLORS = ["coral", "yellow", "mint", "sky", "orange", "rose"];
 
 /** Little keycaps that fall once. Hidden for people who ask for less motion. */
 export function Confetti({ count = 36 }: { count?: number }) {

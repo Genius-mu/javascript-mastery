@@ -1,7 +1,7 @@
 import type { ByLesson } from "./types.ts";
 
 /** One keycap colour per unit, in course order. */
-const UNIT_COLORS = ["pink", "yellow", "mint", "sky", "orange", "violet"] as const;
+const UNIT_COLORS = ["coral", "yellow", "mint", "sky", "teal", "rose"] as const;
 
 export function unitColor(unitNumber: number): string {
   return `var(--color-${UNIT_COLORS[(unitNumber - 1) % UNIT_COLORS.length]})`;
