@@ -38,6 +38,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
   const [outcome, setOutcome] = useState<{ reward: LessonReward; badges: Badge[] } | null>(null);
   const main = useRef<HTMLElement>(null);
   const isFirstRender = useRef(true);
+  const [movedBack, setMovedBack] = useState(false);
 
   // Move the screen and keyboard focus to the new step's heading.
   useEffect(() => {
@@ -53,6 +54,11 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
     return <LockedLesson lesson={lesson} onSkip={() => setSkipLock(true)} />;
   }
 
+  const goTo = (next: number) => {
+    setMovedBack(false);
+    setStep(next);
+  };
+
   const finish = () => {
     const wrong = Object.keys(answers).map(Number).filter((index) => !answers[index]);
     setOutcome(
@@ -65,13 +71,13 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       })
     );
     playSound("win", state.sound);
-    setStep(REWARD);
+    goTo(REWARD);
   };
 
   const answer = (index: number, correct: boolean) => {
     // Only the first answer counts, even after going back.
     setAnswers((current) => (index in current ? current : { ...current, [index]: correct }));
-    setStep(FIRST_QUESTION + index + 1);
+    goTo(FIRST_QUESTION + index + 1);
   };
 
   const question = step - FIRST_QUESTION;
@@ -96,7 +102,10 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             type="button"
             aria-label="Go back one step"
             disabled={step === 0 || step === REWARD}
-            onClick={() => setStep(step - 1)}
+            onClick={() => {
+              setMovedBack(true);
+              setStep(step - 1);
+            }}
             className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-xl text-soft hover:text-ink disabled:invisible"
           >
             <Icon name="back" />
@@ -104,8 +113,8 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
         </div>
       </header>
 
-      <main ref={main} className="flex flex-1 flex-col">
-        {step === 0 && <LearnStep lesson={lesson} onNext={() => setStep(1)} />}
+      <main ref={main} className="lesson-steps flex flex-1 flex-col" data-back={movedBack || undefined}>
+        {step === 0 && <LearnStep lesson={lesson} onNext={() => goTo(1)} />}
         {example >= 0 && example < 3 && (
           <ExampleStep
             key={`example-${example}`}
@@ -113,7 +122,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
             number={example + 1}
             wasRun={examplesRun.includes(example)}
             onRun={() => setExamplesRun((done) => (done.includes(example) ? done : [...done, example]))}
-            onNext={() => setStep(step + 1)}
+            onNext={() => goTo(step + 1)}
           />
         )}
         {question >= 0 && question < 3 && (

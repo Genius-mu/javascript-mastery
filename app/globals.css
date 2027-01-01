@@ -337,3 +337,9 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   .faq::details-content { height: 0; overflow: clip; transition: height 260ms ease-out, content-visibility 260ms allow-discrete; }
   .faq[open]::details-content { height: auto; }
 }
+
+/* Lesson steps slide in from the side you are heading to */
+.lesson-steps { overflow-x: clip; }
+.lesson-steps .step-body { animation: step-in 320ms cubic-bezier(0.16, 1, 0.3, 1); --from: 48px; }
+.lesson-steps[data-back] .step-body { --from: -48px; }
+@keyframes step-in { from { opacity: 0; transform: translateX(var(--from)); } }
