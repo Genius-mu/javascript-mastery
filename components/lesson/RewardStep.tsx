@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Confetti } from "@/components/rewards/Confetti";
+import { CountUp } from "@/components/rewards/CountUp";
 import { Stars } from "@/components/rewards/Stars";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Meter } from "@/components/ui/Meter";
@@ -28,16 +29,16 @@ export function RewardStep({ lesson, reward, badges }: RewardStepProps) {
   const chestReady = unitDone(state, unit.id) && !state.chests.includes(unit.id);
   const next = nextLessonId(state);
 
-  const earned: { icon: IconName; color: string; value: string; label: string }[] = [
-    { icon: "bolt", color: "text-yellow", value: `+${reward.xp}`, label: "XP" }
+  const earned: { icon: IconName; color: string; value: number; sign?: string; label: string }[] = [
+    { icon: "bolt", color: "text-yellow", value: reward.xp, sign: "+", label: "XP" }
   ];
   if (reward.gems > 0) {
-    earned.push({ icon: "gem", color: "text-sky", value: `+${reward.gems}`, label: "gems" });
+    earned.push({ icon: "gem", color: "text-sky", value: reward.gems, sign: "+", label: "gems" });
   }
   earned.push({
     icon: "flame",
     color: "text-orange",
-    value: String(state.streak),
+    value: state.streak,
     label: "day streak"
   });
 
@@ -64,7 +65,10 @@ export function RewardStep({ lesson, reward, badges }: RewardStepProps) {
               <dt className="text-soft">{item.label}</dt>
               <dd className="flex items-center gap-2 text-3xl font-bold">
                 <Icon name={item.icon} className={`size-7 ${item.color}`} />
-                {item.value}
+                <span>
+                  {item.sign}
+                  <CountUp value={item.value} />
+                </span>
               </dd>
             </div>
           ))}
