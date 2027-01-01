@@ -4,35 +4,69 @@
   --font-sans: "Rubik Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  --color-night: #130b1b;
-  --color-panel: #1e142a;
-  --color-raised: #2f2141;
-  --color-line: #3c2c50;
-  --color-ink: #fbf3ff;
-  --color-soft: #b9a9c6;
+  /* Tea Green is the page. Everything else is chosen to sit on it. */
+  --color-page: #e6f8b2;
+  --color-panel: #f7fde3;
+  --color-raised: #cde290;
+  --color-line: #bcd37e;
+  --color-ink: #16210f;
+  --color-soft: #4a5a36;
 
-  --color-pink: #ff63f9;
-  --color-yellow: #ffd43b;
-  --color-mint: #43e0a0;
-  --color-sky: #5ab8ff;
-  --color-orange: #ff8b4d;
-  --color-violet: #a78bff;
-  --color-red: #ff7a8c;
+  /* Main buttons and the logo */
+  --color-brand: #1f3a17;
+  --color-on-brand: #e6f8b2;
+  /* Text on any bright key */
+  --color-on-key: #16210f;
+
+  /* Key colours */
+  --color-coral: #ff7a5c;
+  --color-yellow: #ffc533;
+  --color-mint: #4cc97a;
+  --color-sky: #4fb0f5;
+  --color-teal: #2ec4b0;
+  --color-rose: #ff8fb4;
+  --color-orange: #f0782a;
+  --color-red: #ff7a66;
+
+  /* Colours dark enough to read as text or icons */
+  --color-good: #1c6b35;
+  --color-bad: #ad2f1b;
+  --color-gold: #965700;
+  --color-link: #14609f;
+  --color-flame: #c24e0c;
+  --color-focus: #16210f;
 }
 
-html { background: var(--color-night); color: var(--color-ink); scroll-behavior: smooth; }
+/* Code, the big keyboard and the footer are deep green. The same names keep working inside them. */
+.code-surface, .board, .site-footer {
+  --color-page: #14200f;
+  --color-panel: #1d2b16;
+  --color-raised: #2e3f25;
+  --color-line: #33452a;
+  --color-ink: #f2fbd9;
+  --color-soft: #adc096;
+  --color-brand: #e6f8b2;
+  --color-on-brand: #16210f;
+  --color-good: #86e39f;
+  --color-bad: #ff9a85;
+  --color-gold: #ffd35c;
+  --color-link: #8ccdff;
+  --color-focus: #ffd35c;
+  color: var(--color-ink);
+}
+
+html { background: var(--color-page); color: var(--color-ink); scroll-behavior: smooth; }
 * { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
-::selection { background: rgb(255 99 249 / 0.35); }
+::selection { background: rgb(31 58 23 / 0.22); }
 
 /* Code */
 .code-surface {
   margin: 0;
   padding: 1rem;
   overflow: auto;
-  background: #0c0612;
+  background: #121c0d;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
-  color: #efe6f5;
   font: 400 0.9375rem/1.6 "JetBrains Mono Variable", ui-monospace, monospace;
   tab-size: 2;
 }
@@ -44,7 +78,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 .code-surface, .code-surface *, button.hero-key, .keycap, .explorer-key { font-variant-ligatures: none !important; }
 .code-surface code { font: inherit; }
 .code-editor { padding: 0; max-height: 30rem; }
-.code-editor:focus-within { outline: 3px solid #ff63f9; outline-offset: 2px; }
+.code-editor:focus-within { outline: 3px solid var(--color-gold); outline-offset: 2px; }
 .code-editor-grid { display: grid; min-width: 100%; width: max-content; }
 .code-editor-grid > * {
   grid-area: 1 / 1;
@@ -63,21 +97,21 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   resize: none;
   outline: none;
   color: transparent;
-  caret-color: #ff63f9;
+  caret-color: #e6f8b2;
 }
-.code-editor-grid > textarea::selection { background: rgb(255 99 249 / 0.35); }
-.tok-comment { color: #a08db0; font-style: italic; }
-.tok-string { color: #6fe7b1; }
-.tok-keyword { color: #ff8dfa; }
-.tok-literal, .tok-number { color: #ffd84a; }
-.tok-builtin { color: #ffa77a; }
-.tok-call { color: #82c9ff; }
+.code-editor-grid > textarea::selection { background: rgb(230 248 178 / 0.3); }
+.tok-comment { color: #93a77d; font-style: italic; }
+.tok-string { color: #9fe6a0; }
+.tok-keyword { color: #ffa08a; }
+.tok-literal, .tok-number { color: #ffd35c; }
+.tok-builtin { color: #f6b8cf; }
+.tok-call { color: #8ccdff; }
 
 @layer components {
 /* Keycaps: the one shape used for anything you can press. Set --k to colour it. */
 .key {
-  --k: var(--color-pink);
-  --side: color-mix(in oklab, var(--k) 55%, #12091b);
+  --k: var(--color-brand);
+  --side: color-mix(in oklab, var(--k) 55%, #14200f);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -88,7 +122,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   border: 0;
   border-radius: 12px;
   background: var(--k);
-  color: #1b1026;
+  color: var(--color-on-brand);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -98,6 +132,8 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 4px 0 var(--side);
   transition: transform 70ms ease-out, box-shadow 70ms ease-out, background-color 120ms;
 }
+/* A key given its own bright colour takes dark text. */
+.key[style*="--k"] { color: var(--color-on-key); }
 .key:hover { background: color-mix(in oklab, var(--k) 88%, white); }
 .key:active,
 .key[data-down="true"] { transform: translateY(3px); box-shadow: 0 1px 0 var(--side); }
@@ -106,13 +142,13 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 .key:disabled,
 .key[aria-disabled="true"] {
   --k: var(--color-raised);
-  color: #a893ba;
+  color: var(--color-soft);
   cursor: not-allowed;
 }
 
 /* A square key with a code legend. The lighter face sits on a darker body. */
 .keycap {
-  --k: var(--color-pink);
+  --k: var(--color-brand);
   --size: 5rem;
   display: grid;
   place-items: center;
@@ -121,18 +157,19 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   padding: 0 0.25rem;
   border-radius: calc(var(--size) * 0.2);
   background: linear-gradient(color-mix(in oklab, var(--k) 86%, white), var(--k) 55%);
-  color: #1b1026;
+  color: var(--color-on-key);
   font: 700 calc(var(--size) * 0.25) / 1 var(--font-mono);
   white-space: nowrap;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 calc(var(--size) * 0.075) 0 color-mix(in oklab, var(--k) 52%, #12091b);
+    0 calc(var(--size) * 0.075) 0 color-mix(in oklab, var(--k) 52%, #14200f);
 }
+.keycap[data-tone="brand"] { color: var(--color-on-brand); }
 /* Legends such as "delete" need smaller letters to fit. */
 .keycap[data-long] { font-size: calc(var(--size) * 0.2); }
 }
 
-:focus-visible { outline: 3px solid var(--color-yellow); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -166,9 +203,12 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 }
 @media (min-width: 40rem) { .step-body { padding: 2.5rem 1.5rem 3rem; } }
 .key.answer[aria-disabled="true"] { cursor: default; }
-.key.answer[aria-disabled="true"]:not([data-tone]) { color: #1b1026; }
+.key.answer[aria-disabled="true"]:not([data-tone]) { color: var(--color-on-key); }
 
 /* Rewards */
+/* Gold needs a dark edge to stand out on a light page. */
+.gilded { color: var(--color-yellow); }
+.gilded path { stroke: var(--color-ink); stroke-width: 1.7; }
 .confetti {
   position: absolute;
   top: -2rem;
@@ -176,7 +216,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   height: 0.9rem;
   border-radius: 4px;
   background: var(--k);
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--k) 55%, #12091b);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--k) 55%, #14200f);
   animation: confetti-fall 2s cubic-bezier(0.3, 0.2, 0.7, 1) both;
 }
 @keyframes confetti-fall {
@@ -213,7 +253,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   border-radius: 12px;
 }
 .path-key { --k: var(--unit); --size: var(--key); margin-bottom: 0.4rem; transition: transform 90ms ease-out; }
-.path-key[data-locked] { --k: var(--color-raised) !important; color: #b7a3c7; }
+.path-key[data-locked] { --k: var(--color-raised) !important; color: var(--color-soft); }
 .flow-link:active:not(:disabled) .path-key { transform: translateY(4px); }
 .path-next { outline: 4px solid var(--color-ink); outline-offset: 5px; }
 
@@ -224,7 +264,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   top: calc(var(--key) / 2 - 3px);
   border: 0 solid var(--color-raised);
 }
-.flow-cell[data-passed]::before { border-color: color-mix(in oklab, var(--unit) 60%, var(--color-night)); }
+.flow-cell[data-passed]::before { border-color: var(--unit); }
 @media (max-width: 39.99rem) {
   .flow-cell[data-turn="right"]::before { left: 50%; right: -50%; border-top-width: 6px; }
   .flow-cell[data-turn="left"]::before { left: -50%; right: 50%; border-top-width: 6px; }
@@ -246,7 +286,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 
 @media print {
   header, footer, nav { display: none !important; }
-  .certificate { print-color-adjust: exact; -webkit-print-color-adjust: exact; border: 4px solid #1b1026; }
+  .certificate { print-color-adjust: exact; -webkit-print-color-adjust: exact; border: 4px solid var(--color-brand); }
 }
 
 /* Header: a slim bar that never runs the full width */
@@ -258,17 +298,17 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   max-width: 69rem;
   margin: 0.75rem auto 0;
   padding: 0.5rem;
-  border: 1px solid rgb(255 255 255 / 0.07);
+  border: 1px solid rgb(22 33 15 / 0.12);
   border-radius: 16px;
-  background: rgb(255 255 255 / 0.025);
+  background: rgb(247 253 227 / 0.45);
   transition: max-width 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms, border-color 240ms, box-shadow 240ms;
 }
 .floating-bar[data-scrolled="true"], .floating-bar:has([aria-expanded="true"]) {
   max-width: 50rem;
-  border-color: rgb(255 255 255 / 0.1);
-  background: rgb(30 20 42 / 0.82);
+  border-color: rgb(22 33 15 / 0.14);
+  background: rgb(247 253 227 / 0.86);
   backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.7);
+  box-shadow: 0 16px 40px -16px rgb(22 33 15 / 0.35);
 }
 .nav-track { position: relative; align-items: center; }
 .nav-track::before {
@@ -278,7 +318,7 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   left: 0;
   width: var(--w, 0);
   border-radius: 10px;
-  background: rgb(255 255 255 / 0.09);
+  background: rgb(22 33 15 / 0.1);
   opacity: 0;
   transform: translateX(var(--x, 0));
   transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), width 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms;
@@ -303,12 +343,12 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 .board {
   padding: 0.75rem;
   border-radius: 24px;
-  background: linear-gradient(#2b1d3b, #1c1228);
+  background: linear-gradient(#24331c, #17230f);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     inset 0 0 0 1px rgb(255 255 255 / 0.05),
-    0 10px 0 -2px #0b0510,
-    0 60px 90px -40px rgb(255 99 249 / 0.28);
+    0 10px 0 -2px #0a1107,
+    0 60px 90px -40px rgb(22 33 15 / 0.4);
 }
 .board-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
 .board-row { display: contents; }
@@ -317,8 +357,8 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
   height: 3rem;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(#3b2b4f, #30223f 60%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 4px 0 #120a1a;
+  background: linear-gradient(#374a2c, #2a3a20 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 4px 0 #0c1408;
 }
 .hero-key {
   min-width: 0;
@@ -335,12 +375,12 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 .hero-key:hover { color: white; }
 .hero-key[data-choice], .hero-key[aria-pressed="true"] {
   background: linear-gradient(color-mix(in oklab, var(--k) 84%, white), var(--k) 55%);
-  color: #1b1026;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 0 color-mix(in oklab, var(--k) 52%, #12091b), 0 0 28px -4px color-mix(in oklab, var(--k) 60%, transparent);
+  color: var(--color-on-key);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 0 color-mix(in oklab, var(--k) 52%, #14200f), 0 0 28px -4px color-mix(in oklab, var(--k) 60%, transparent);
 }
-.hero-key:active, .hero-key[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 #120a1a; }
+.hero-key:active, .hero-key[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 #0c1408; }
 .hero-key:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-@keyframes key-wave { 35% { background: var(--k); color: #1b1026; transform: translateY(3px); } }
+@keyframes key-wave { 35% { background: var(--k); color: var(--color-on-key); transform: translateY(3px); } }
 .space-key { display: grid; place-items: center; grid-column: 1 / -1; color: var(--color-soft); font-size: 0.9375rem; }
 .board-row .key { grid-column: 1 / -1; min-height: 3rem; border-radius: 10px; }
 @media (min-width: 48rem) {
@@ -355,9 +395,9 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 }
 
 /* Cables from each unit to the CODA key */
-.cable-line { stroke: color-mix(in oklab, var(--k) 45%, var(--color-night)); stroke-linecap: round; stroke-dasharray: 1; transition: stroke 200ms, opacity 200ms; }
+.cable-line { stroke: var(--k); stroke-linecap: round; stroke-dasharray: 1; transition: stroke 200ms, opacity 200ms; }
 .cable-pulse {
-  stroke: color-mix(in oklab, var(--k) 70%, white);
+  stroke: color-mix(in oklab, var(--k) 25%, var(--color-ink));
   stroke-linecap: round;
   stroke-dasharray: 0.07 1.2;
   stroke-dashoffset: 0.08;
@@ -366,7 +406,6 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 }
 .cable[data-dim] .cable-line { opacity: 0.3; }
 .cable[data-dim] .cable-pulse { opacity: 0; }
-.cable:not([data-dim]) .cable-line { stroke: color-mix(in oklab, var(--k) 60%, var(--color-night)); }
 @keyframes cable-pulse { to { stroke-dashoffset: -1.19; } }
 
 .cable-key { position: relative; z-index: 1; transition: transform 160ms ease-out; }
@@ -451,22 +490,22 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   cursor: pointer;
   transition: background-color 180ms;
 }
-.explorer-tab:hover { background: rgb(255 255 255 / 0.04); }
+.explorer-tab:hover { background: rgb(22 33 15 / 0.05); }
 .explorer-number, .explorer-key {
   display: grid;
   place-items: center;
   flex-shrink: 0;
   border-radius: 11px;
-  background: linear-gradient(#3b2b4f, #30223f 60%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 3px 0 #0b0510;
+  background: linear-gradient(#374a2c, #2a3a20 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 3px 0 #0c1408;
   color: color-mix(in oklab, var(--k) 78%, white);
   transition: background-color 180ms, color 180ms, transform 120ms ease-out;
 }
 .explorer-number { width: 2.75rem; height: 2.75rem; font-weight: 700; }
 .explorer-tab[aria-selected="true"] .explorer-number, .explorer-key[data-done="true"] {
   background: linear-gradient(color-mix(in oklab, var(--k) 84%, white), var(--k) 55%);
-  color: #1b1026;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 3px 0 color-mix(in oklab, var(--k) 52%, #12091b);
+  color: var(--color-on-key);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 3px 0 color-mix(in oklab, var(--k) 52%, #14200f);
 }
 .explorer-panels { display: grid; }
 .explorer-panel {
@@ -476,8 +515,8 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   min-width: 0;
   padding: 1rem;
   border-radius: 24px;
-  background: linear-gradient(#22172f, #1a1126);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), inset 0 0 0 1px rgb(255 255 255 / 0.05);
+  background: var(--color-panel);
+  box-shadow: inset 0 0 0 1px rgb(22 33 15 / 0.1);
 }
 .explorer-panel[data-open="true"] { display: flex; }
 .explorer-lesson a {
@@ -490,7 +529,7 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   font-weight: 500;
   transition: background-color 160ms;
 }
-.explorer-lesson a:hover { background: rgb(255 255 255 / 0.05); }
+.explorer-lesson a:hover { background: rgb(22 33 15 / 0.06); }
 .explorer-lesson a:active .explorer-key { transform: translateY(2px); }
 .explorer-key { width: 3.5rem; height: 2.875rem; font: 600 0.875rem / 1 var(--font-mono); white-space: nowrap; }
 .explorer-key[data-long] { font-size: 0.75rem; }
@@ -500,13 +539,13 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   .explorer { grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; }
   .explorer-rail { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 0.25rem; }
   .explorer-tab { justify-content: flex-start; flex: 1; padding: 0.875rem; }
-  .explorer-tab[aria-selected="true"] { background: #1e142a; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); }
+  .explorer-tab[aria-selected="true"] { background: var(--color-panel); box-shadow: inset 0 0 0 1px rgb(22 33 15 / 0.1); }
   .explorer-panel { display: flex; visibility: hidden; grid-area: 1 / 1; padding: 1.25rem; }
   .explorer-panel[data-open="true"] { visibility: visible; }
 }
 
 /* Footer: the name as four playable keys, sitting on the bottom edge */
-.site-footer { overflow: hidden; border-top: 1px solid var(--color-line); background: #0d0714; }
+.site-footer { overflow: hidden; background: var(--color-page); }
 .footer-keys {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -520,9 +559,9 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   padding: 0;
   border: 0;
   border-radius: clamp(16px, 2.4vw, 36px) clamp(16px, 2.4vw, 36px) 0 0;
-  background: linear-gradient(#2c1e3c, #150c1f 85%);
+  background: linear-gradient(#2c3d22, #18250f 85%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
-  color: #6d587f;
+  color: #829a69;
   font-size: clamp(4rem, 17vw, 14.5rem);
   font-weight: 800;
   line-height: 1;
@@ -533,5 +572,5 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   transition: transform 110ms ease-out, color 260ms, background-color 260ms;
 }
 .footer-key:hover { color: var(--k); }
-.footer-key:active { transform: translateY(10px); background: var(--k); color: #1b1026; transition-duration: 60ms; }
+.footer-key:active { transform: translateY(10px); background: var(--k); color: var(--color-on-key); transition-duration: 60ms; }
 .footer-key:focus-visible { outline-offset: -6px; }
