@@ -362,3 +362,7 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
 [data-view="waiting"] .flow-cell { opacity: 0; }
 [data-view="seen"] .flow-cell { animation: cell-in 300ms ease-out calc(var(--i) * 45ms) backwards; }
 @keyframes cell-in { from { opacity: 0; } }
+
+/* Opacity only: a transform here would break sticky panels and confetti */
+.page-in { animation: page-in 260ms ease-out; }
+@keyframes page-in { from { opacity: 0; } }
