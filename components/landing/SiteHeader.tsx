@@ -3,17 +3,19 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { FloatingBar } from "@/components/ui/FloatingBar";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
+import { NavTrack } from "@/components/ui/NavTrack";
 import { StartButton } from "./StartButton";
 
 const LINKS = [
-  { id: "lesson", label: "How it works", color: "var(--color-yellow)" },
-  { id: "course", label: "Lessons", color: "var(--color-mint)" },
-  { id: "faq", label: "Questions", color: "var(--color-sky)" }
+  { id: "lesson", label: "How it works" },
+  { id: "course", label: "Lessons" },
+  { id: "faq", label: "Questions" }
 ];
 
-/** A small floating keyboard. The key for the section on screen stays pressed. */
+/** Home page header. The highlight rests on the section you are reading. */
 export function SiteHeader() {
   const onHome = usePathname() === "/";
   const [section, setSection] = useState<string | null>(null);
@@ -38,57 +40,52 @@ export function SiteHeader() {
     return () => observer.disconnect();
   }, [onHome]);
 
-  const links = LINKS.map(({ id, label, color }) => {
-    const active = onHome && section === id;
-    return (
-      <Link
-        key={id}
-        href={`/#${id}`}
-        aria-current={active ? "location" : undefined}
-        data-down={active}
-        data-tone={active ? undefined : "quiet"}
-        className="key min-h-11 flex-1 rounded-[10px] px-4 text-[0.9375rem] md:flex-none"
-        style={active ? ({ "--k": color } as React.CSSProperties) : undefined}
-        onClick={() => setOpen(false)}
-      >
-        {label}
-      </Link>
-    );
-  });
+  const items = LINKS.map(({ id, label }) => ({
+    href: `/#${id}`,
+    label,
+    active: onHome && section === id,
+    current: "location" as const
+  }));
 
   return (
-    <header
-      className="sticky top-3 z-20 mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-3xl sm:top-4 sm:mt-4"
-      onKeyDown={(event) => event.key === "Escape" && setOpen(false)}
-    >
-      <div className="keyboard-case rounded-[20px] p-2 pb-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="pl-2">
-            <Logo />
-          </span>
-          <nav aria-label="Main" className="hidden gap-2 md:flex">
-            {links}
-          </nav>
-          <div className="flex gap-2">
-            <StartButton className="min-h-11 rounded-[10px] px-4 text-[0.9375rem]" />
-            <button
-              type="button"
-              className="key min-h-11 w-11 rounded-[10px] p-0 md:hidden"
-              data-tone="quiet"
-              data-down={open}
-              aria-label={open ? "Close menu" : "Open menu"}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              onClick={() => setOpen(!open)}
-            >
-              <Icon name={open ? "close" : "menu"} />
-            </button>
-          </div>
+    <FloatingBar onKeyDown={(event) => event.key === "Escape" && setOpen(false)}>
+      <div className="grid grid-cols-[1fr_auto] items-center gap-4 md:grid-cols-[1fr_auto_1fr]">
+        <span className="justify-self-start pl-1.5">
+          <Logo />
+        </span>
+        <NavTrack items={items} />
+        <div className="flex items-center gap-1 justify-self-end">
+          <StartButton className="min-h-10 rounded-[10px] px-4 py-2 text-[0.9375rem]" />
+          <button
+            type="button"
+            className="grid size-11 cursor-pointer place-items-center rounded-[10px] text-soft hover:text-ink md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen(!open)}
+          >
+            <Icon name={open ? "close" : "menu"} />
+          </button>
         </div>
-        <nav id="site-menu" aria-label="Main" hidden={!open} className="mt-4 flex flex-wrap gap-2 md:hidden [&[hidden]]:hidden">
-          {links}
-        </nav>
       </div>
-    </header>
+      <nav
+        id="site-menu"
+        aria-label="Main"
+        hidden={!open}
+        className="mt-2 grid border-t border-line pt-2 md:hidden [&[hidden]]:hidden"
+      >
+        {items.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            aria-current={item.active ? "location" : undefined}
+            className="flex min-h-12 items-center rounded-[10px] px-3 font-medium text-soft hover:text-ink aria-[current]:text-ink"
+            onClick={() => setOpen(false)}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </FloatingBar>
   );
 }
