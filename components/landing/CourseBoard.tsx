@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InView } from "@/components/ui/InView";
 import { UNITS, getLesson } from "@/lib/content";
 import { SHORT_TITLES, unitColor } from "@/lib/content/look";
 
@@ -19,21 +20,23 @@ export function CourseBoard() {
             </h3>
             <p className="text-soft">{unit.lessonIds.length} lessons</p>
           </div>
-          <ul className="flex flex-wrap gap-x-3 gap-y-5">
-            {unit.lessonIds.map((id) => (
-              <li key={id}>
-                <Link
-                  href={`/learn/day/${id}`}
-                  data-long={getLesson(id)!.keycap.length > 4 || undefined}
-                  title={SHORT_TITLES[id]}
-                  aria-label={`Day ${id}: ${getLesson(id)?.title}`}
-                  className="keycap [--k:inherit] [--size:3.75rem] active:translate-y-1 sm:[--size:4.25rem]"
-                >
-                  {getLesson(id)?.keycap}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <InView>
+            <ul className="flex flex-wrap gap-x-3 gap-y-5">
+              {unit.lessonIds.map((id, index) => (
+                <li key={id} className="board-key" style={{ "--i": index } as React.CSSProperties}>
+                  <Link
+                    href={`/learn/day/${id}`}
+                    data-long={getLesson(id)!.keycap.length > 4 || undefined}
+                    title={SHORT_TITLES[id]}
+                    aria-label={`Day ${id}: ${getLesson(id)?.title}`}
+                    className="keycap [--k:inherit] [--size:3.75rem] transition-transform duration-150 hover:-translate-y-1 active:translate-y-1 sm:[--size:4.25rem]"
+                  >
+                    {getLesson(id)?.keycap}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </InView>
         </section>
       ))}
     </div>
