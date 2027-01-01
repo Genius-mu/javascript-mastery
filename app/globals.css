@@ -315,3 +315,25 @@ html { background: var(--color-night); color: var(--color-ink); scroll-behavior:
 [data-view="seen"] .core-key { animation: key-drop 460ms cubic-bezier(0.2, 1.6, 0.4, 1) 1150ms backwards; }
 @keyframes key-drop { from { opacity: 0; transform: translateY(-28px); } }
 @keyframes cable-draw { from { stroke-dashoffset: 1; } }
+
+/* Home page sections */
+@keyframes key-tap { 40% { transform: translateY(8px); } }
+.flow-line::after { content: ""; position: absolute; inset: 0; background: var(--color-line); }
+[data-view="waiting"] .flow-line::after { scale: 1 0; }
+[data-view="seen"] .flow-line::after { transform-origin: 0 0; animation: fill-down 380ms ease-in-out calc(200ms + var(--i) * 380ms) backwards; }
+[data-view="seen"] .step-key { animation: key-tap 320ms ease-in-out calc(var(--i) * 380ms) backwards; }
+@keyframes fill-down { from { scale: 1 0; } }
+@keyframes fill-right { from { scale: 0 1; } }
+@media (min-width: 64rem) {
+  [data-view="waiting"] .flow-line::after { scale: 0 1; }
+  [data-view="seen"] .flow-line::after { animation-name: fill-right; }
+}
+[data-view="waiting"] .board-key { opacity: 0; }
+[data-view="seen"] .board-key { animation: key-drop 360ms cubic-bezier(0.2, 1.4, 0.4, 1) calc(var(--i) * 35ms) backwards; }
+
+/* Questions open and close smoothly where the browser can do it */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .faq::details-content { height: 0; overflow: clip; transition: height 260ms ease-out, content-visibility 260ms allow-discrete; }
+  .faq[open]::details-content { height: auto; }
+}
