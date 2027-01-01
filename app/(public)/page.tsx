@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CourseBoard } from "@/components/landing/CourseBoard";
+import { CourseExplorer } from "@/components/landing/CourseExplorer";
 import { Faq } from "@/components/landing/Faq";
 import { HeroKeyboard } from "@/components/landing/HeroKeyboard";
 import { LessonFlow } from "@/components/landing/LessonFlow";
@@ -44,17 +44,14 @@ export default function LandingPage() {
 
       <section id="course" className="scroll-mt-32">
         <h2 className={HEADING}>Unlock the whole keyboard</h2>
-        <p className="mt-3 mb-12 max-w-prose text-lg leading-relaxed text-soft">
-          Each key is one lesson, and shows the piece of JavaScript you will learn to use.
+        <p className="mt-3 mb-10 max-w-prose text-lg leading-relaxed text-soft">
+          Every key is a lesson. Finish one and it lights up for good.
         </p>
-        <CourseBoard />
+        <CourseExplorer />
       </section>
 
       <section id="faq" className="grid scroll-mt-32 gap-8 lg:grid-cols-[1fr_2fr] lg:gap-16">
-        <div className="grid content-start justify-items-start gap-6">
-          <h2 className={HEADING}>Before you start</h2>
-          <StartButton />
-        </div>
+        <h2 className={HEADING}>Before you start</h2>
         <Faq />
       </section>
     </div>
