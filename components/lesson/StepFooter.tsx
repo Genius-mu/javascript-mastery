@@ -5,7 +5,7 @@ interface StepFooterProps {
 
 const TONES = {
   plain: "border-line bg-page",
-  right: "border-good bg-[#c2efa4]",
+  right: "border-good bg-[#c6f0d0]",
   wrong: "border-bad bg-[#ffd8c9]"
 };
 
