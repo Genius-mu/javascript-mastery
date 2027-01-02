@@ -7,6 +7,9 @@ export function unitColor(unitNumber: number): string {
   return `var(--color-${UNIT_COLORS[(unitNumber - 1) % UNIT_COLORS.length]})`;
 }
 
+/** The lesson whose key stands for each unit, in course order. */
+export const UNIT_LESSONS = [2, 9, 17, 23, 29, 36];
+
 /** Names short enough to sit under a key on the path. */
 export const SHORT_TITLES: ByLesson<string> = {
   1: "Comments",

@@ -12,8 +12,8 @@ const HEADING = "text-3xl font-bold tracking-[-0.03em] text-balance sm:text-[2.7
 export default function LandingPage() {
   return (
     <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-24 px-4 pt-10 pb-24 sm:gap-36 sm:px-6 sm:pt-14">
-      <section>
-        <div className="mx-auto mb-10 grid max-w-3xl justify-items-center text-center sm:mb-12">
+      <section className="hero">
+        <div className="mx-auto mb-9 grid max-w-3xl justify-items-center text-center">
           <h1 className="text-[clamp(1.9rem,9.6vw,4.5rem)] leading-[1.04] font-bold tracking-[-0.04em]">
             Learn JavaScript <span className="block">one key at a time</span>
           </h1>
