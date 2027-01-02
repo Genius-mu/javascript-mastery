@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
+import { SITE_NAME } from "@/lib/brand";
 import { UNITS } from "@/lib/content";
 import { unitColor } from "@/lib/content/look";
 import { useGame } from "@/lib/game/store";
@@ -33,13 +34,13 @@ const GROUPS = [
   }
 ];
 
-/** A coda ends a piece of music, so these four keys play one: C, E, G, C. */
-const LETTERS = [
-  { letter: "C", note: 262, unit: 1 },
-  { letter: "O", note: 330, unit: 2 },
-  { letter: "D", note: 392, unit: 3 },
-  { letter: "A", note: 523, unit: 4 }
-];
+/** One note per letter. The A and G keys play the notes they are named after. */
+const NOTES: Record<string, number> = { A: 440, G: 392, J: 330, L: 523 };
+const LETTERS = [...SITE_NAME.toUpperCase()].map((letter, index) => ({
+  letter,
+  note: NOTES[letter] ?? 262 + index * 44,
+  unit: index + 1
+}));
 
 export function SiteFooter() {
   const { sound } = useGame();
@@ -92,10 +93,15 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="footer-keys" role="group" aria-label="Play the CODA keys">
-        {LETTERS.map(({ letter, note, unit }) => (
+      <div
+        className="footer-keys"
+        style={{ "--keys": LETTERS.length } as React.CSSProperties}
+        role="group"
+        aria-label={`Play the ${SITE_NAME} keys`}
+      >
+        {LETTERS.map(({ letter, note, unit }, index) => (
           <button
-            key={letter}
+            key={index}
             type="button"
             aria-label={`Play ${letter}`}
             className="footer-key"

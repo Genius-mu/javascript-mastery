@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Prose } from "@/components/ui/Prose";
+import { SITE_NAME } from "@/lib/brand";
 
 export const metadata: Metadata = { title: "Privacy" };
 
 export default function PrivacyPage() {
   return (
     <Prose title="Privacy">
-      <p>CODA has no accounts and no database. It does not ask for your email or a password.</p>
+      <p>{SITE_NAME} has no accounts and no database. It does not ask for your email or a password.</p>
       <h2>What is saved</h2>
       <p>
         The name you type, your daily goal, XP, gems, streak, finished lessons, notes and the code you write in
@@ -16,8 +17,8 @@ export default function PrivacyPage() {
       <p>Your code runs inside your browser. It is not uploaded to a server.</p>
       <h2>Delete your data</h2>
       <p>
-        Reset your progress on the profile page, or clear this site&apos;s data in your browser settings to remove
-        your name as well.
+        Reset your progress on the profile page, or clear this site&apos;s data in your browser settings to remove your
+        name as well.
       </p>
       <h2>Hosting</h2>
       <p>

@@ -460,7 +460,7 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   .space-key, .board-row .key { flex: 5.4 1 0; height: 3.625rem; border-radius: 12px; }
 }
 
-/* Cables from each unit to the CODA key */
+/* Cables from each unit to the middle key */
 .cable-line { stroke: var(--k); stroke-linecap: round; stroke-dasharray: 1; transition: stroke 200ms, opacity 200ms; }
 .cable-pulse {
   stroke: color-mix(in oklab, var(--k) 25%, var(--color-ink));
@@ -602,11 +602,11 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   .explorer-panel[data-open="true"] { visibility: visible; }
 }
 
-/* Footer: the name as four playable keys, sitting on the bottom edge */
+/* Footer: the name as playable keys, sitting on the bottom edge */
 .site-footer { overflow: hidden; background: var(--color-page); }
 .footer-keys {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--keys), minmax(0, 1fr));
   gap: clamp(0.5rem, 1.4vw, 1.25rem);
   max-width: 88rem;
   margin: 0 auto;

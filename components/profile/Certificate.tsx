@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { Meter } from "@/components/ui/Meter";
+import { SITE_NAME } from "@/lib/brand";
 import { TOTAL_LESSONS, UNITS } from "@/lib/content";
 import { unitColor } from "@/lib/content/look";
 import { nextLessonId } from "@/lib/game/state";
@@ -33,13 +34,16 @@ export function Certificate() {
     );
   }
 
-  const lastDay = lessons.map((lesson) => lesson.day).sort().at(-1)!;
+  const lastDay = lessons
+    .map((lesson) => lesson.day)
+    .sort()
+    .at(-1)!;
   const [year, month, day] = lastDay.split("-").map(Number);
   const date = new Date(year, month - 1, day).toLocaleDateString("en-GB", { dateStyle: "long" });
   const stars = lessons.reduce((sum, lesson) => sum + lesson.stars, 0);
 
   const share = async () => {
-    const text = `I finished all ${TOTAL_LESSONS} JavaScript lessons on CODA with ${stars} of ${TOTAL_LESSONS * 3} stars. ${window.location.origin}`;
+    const text = `I finished all ${TOTAL_LESSONS} JavaScript lessons on ${SITE_NAME} with ${stars} of ${TOTAL_LESSONS * 3} stars. ${window.location.origin}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -65,10 +69,10 @@ export function Certificate() {
         </ul>
         <p>This certifies that</p>
         <h1 className="text-4xl font-extrabold tracking-tight [overflow-wrap:anywhere] sm:text-5xl">
-          {state.name || "A CODA learner"}
+          {state.name || `A ${SITE_NAME} learner`}
         </h1>
         <p className="max-w-md text-lg leading-relaxed">
-          finished all {TOTAL_LESSONS} lessons of the CODA JavaScript course and collected {stars} of{" "}
+          finished all {TOTAL_LESSONS} lessons of the {SITE_NAME} JavaScript course and collected {stars} of{" "}
           {TOTAL_LESSONS * 3} stars.
         </p>
         <p className="font-semibold">{date}</p>

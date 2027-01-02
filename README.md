@@ -1,4 +1,4 @@
-# CODA
+# Jagal
 
 A free JavaScript course that plays like a game. There are 43 short lessons, each one a key on a keyboard.
 
