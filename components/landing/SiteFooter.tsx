@@ -7,9 +7,16 @@ import { UNITS } from "@/lib/content";
 import { unitColor } from "@/lib/content/look";
 import { useGame } from "@/lib/game/store";
 import { playNote } from "@/lib/sound";
+import { pickUnit } from "./pickedUnit";
 import { StartButton } from "./StartButton";
 
-const GROUPS = [
+interface FooterLink {
+  href: string;
+  label: string;
+  unit?: number;
+}
+
+const GROUPS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Learn",
     links: [
@@ -21,7 +28,7 @@ const GROUPS = [
   },
   {
     title: "Units",
-    links: UNITS.map((unit) => ({ href: `/learn/day/${unit.lessonIds[0]}`, label: unit.title }))
+    links: UNITS.map((unit, index) => ({ href: "/#course", label: unit.title, unit: index }))
   },
   {
     title: "About",
@@ -62,8 +69,12 @@ export function SiteFooter() {
                 <h2 className="mb-3 font-semibold">{group.title}</h2>
                 <ul>
                   {group.links.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href} className="inline-block py-1.5 text-soft transition-colors hover:text-ink">
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        onClick={() => link.unit !== undefined && pickUnit(link.unit)}
+                        className="inline-block py-1.5 text-soft transition-colors hover:text-ink"
+                      >
                         {link.label}
                       </Link>
                     </li>

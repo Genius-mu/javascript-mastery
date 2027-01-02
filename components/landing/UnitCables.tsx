@@ -5,10 +5,8 @@ import { useState } from "react";
 import { Icon } from "@/components/ui/Icon";
 import { InView } from "@/components/ui/InView";
 import { TOTAL_LESSONS, UNITS, getLesson } from "@/lib/content";
-import { unitColor } from "@/lib/content/look";
-
-/** The first key of each unit that says the most about it. */
-const UNIT_LESSONS = [2, 9, 17, 23, 29, 36];
+import { UNIT_LESSONS, unitColor } from "@/lib/content/look";
+import { pickUnit } from "./pickedUnit";
 
 interface CableProps {
   width: number;
@@ -61,6 +59,7 @@ export function UnitCables() {
                 aria-label={`${item.title}, ${item.lessonIds.length} lessons`}
                 className="keycap cable-key [--size:clamp(2.9rem,12vw,6rem)]"
                 style={{ "--k": unitColor(item.number), "--i": index } as React.CSSProperties}
+                onClick={() => pickUnit(index)}
                 onPointerEnter={() => setActive(index)}
                 onFocus={() => setActive(index)}
                 onBlur={() => setActive(null)}

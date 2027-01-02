@@ -1,23 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { CodeBlock } from "@/components/CodeEditor";
 import { Icon } from "@/components/ui/Icon";
 import { UNITS, type Unit, getLesson } from "@/lib/content";
 import { SHORT_TITLES, unitColor } from "@/lib/content/look";
 import { UNIT_OUTCOMES } from "@/lib/content/outcomes";
 import { useGame } from "@/lib/game/store";
+import { showUnit, usePickedUnit } from "./pickedUnit";
 
 /** Pick a unit on the left, see its lessons and what they add up to on the right. */
 export function CourseExplorer() {
   const state = useGame();
-  const [selected, setSelected] = useState(0);
+  const selected = usePickedUnit();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const select = (index: number) => {
     const next = (index + UNITS.length) % UNITS.length;
-    setSelected(next);
+    showUnit(next);
     tabs.current[next]?.focus();
   };
 
@@ -50,7 +51,7 @@ export function CourseExplorer() {
               tabIndex={selected === index ? 0 : -1}
               className="explorer-tab"
               style={{ "--k": unitColor(unit.number) } as React.CSSProperties}
-              onClick={() => setSelected(index)}
+              onClick={() => showUnit(index)}
             >
               <span className="explorer-number">{unit.number}</span>
               <span className="max-md:sr-only">
