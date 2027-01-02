@@ -230,7 +230,7 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 /* The path: a flow chart that snakes through each unit */
 .flow {
   --key: 4rem;
-  --gap: 1.75rem;
+  --gap: 2.5rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   row-gap: var(--gap);
@@ -252,36 +252,102 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   text-decoration: none;
   border-radius: 12px;
 }
-.path-key { --k: var(--unit); --size: var(--key); margin-bottom: 0.4rem; transition: transform 90ms ease-out; }
+/* The legend sits a little low to leave room for the holes. */
+.path-key { --k: var(--unit); --size: var(--key); margin-bottom: 0.4rem; padding-top: calc(var(--key) * 0.14); transition: filter 120ms; }
 .path-key[data-locked] { --k: var(--color-raised) !important; color: var(--color-soft); }
-.flow-link:active:not(:disabled) .path-key { transform: translateY(4px); }
-.path-next { outline: 4px solid var(--color-ink); outline-offset: 5px; }
-
-/* The line from one key to the next. It takes the unit colour once passed. */
-.flow-cell::before {
-  content: "";
-  position: absolute;
-  top: calc(var(--key) / 2 - 3px);
-  border: 0 solid var(--color-raised);
-}
-.flow-cell[data-passed]::before { border-color: var(--unit); }
-@media (max-width: 39.99rem) {
-  .flow-cell[data-turn="right"]::before { left: 50%; right: -50%; border-top-width: 6px; }
-  .flow-cell[data-turn="left"]::before { left: -50%; right: 50%; border-top-width: 6px; }
-  .flow-cell[data-turn^="down"]::before { height: calc(100% + var(--gap) + 6px); border-width: 6px; border-radius: 18px; }
-  .flow-cell[data-turn="down-right"]::before { left: 50%; right: -5px; border-left-width: 0; }
-  .flow-cell[data-turn="down-left"]::before { left: -5px; right: 50%; border-right-width: 0; }
-  .flow-cell[data-turn="none"]::before { display: none; }
-}
+.flow-link:hover:not(:disabled) .path-key { filter: brightness(1.06); }
+.flow-link:active:not(:disabled) .path-key { filter: brightness(0.92); }
 @media (min-width: 40rem) {
   .flow { --key: 5rem; --gap: 2.5rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .flow-cell { grid-column: var(--col-lg); grid-row: var(--row-lg); }
-  .flow-cell[data-turn-lg="right"]::before { left: 50%; right: -50%; border-top-width: 6px; }
-  .flow-cell[data-turn-lg="left"]::before { left: -50%; right: 50%; border-top-width: 6px; }
-  .flow-cell[data-turn-lg^="down"]::before { height: calc(100% + var(--gap) + 6px); border-width: 6px; border-radius: 18px; }
-  .flow-cell[data-turn-lg="down-right"]::before { left: 50%; right: -5px; border-left-width: 0; }
-  .flow-cell[data-turn-lg="down-left"]::before { left: -5px; right: 50%; border-right-width: 0; }
-  .flow-cell[data-turn-lg="none"]::before { display: none; }
+}
+
+/* A small flag over the key to press next */
+.path-tag {
+  position: absolute;
+  z-index: 4;
+  top: -1.9rem;
+  left: 50%;
+  padding: 0.3rem 0.7rem;
+  border-radius: 8px;
+  background: var(--color-ink);
+  color: var(--color-page);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: none;
+  translate: -50% 0;
+  animation: tag-bob 1.6s ease-in-out infinite;
+}
+.path-tag::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  border: 6px solid transparent;
+  border-top-color: var(--color-ink);
+  border-bottom-width: 0;
+  translate: -50% -1px;
+}
+@keyframes tag-bob { 50% { translate: -50% -5px; } }
+
+/*
+ * Cord and holes. --cx and --hy place the holes inside a cell, --hx is how far
+ * they sit from the middle of the key. Keys on a cord stay still, because the
+ * cord would come out of its hole if they moved.
+ */
+.flow-cell, .threaded {
+  --cx: 50%;
+  --hx: calc(var(--key) / 2 - 11px);
+  --hy: calc(var(--key) * 0.2);
+  --cord: color-mix(in oklab, var(--color-line) 82%, var(--color-ink));
+  position: relative;
+}
+.flow-cell[data-passed] { --cord: color-mix(in oklab, var(--unit) 90%, var(--color-ink)); }
+.eyelet {
+  position: absolute;
+  z-index: 1;
+  top: var(--hy);
+  left: var(--cx);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: var(--color-ink);
+  box-shadow: 0 0 0 2px rgb(22 33 15 / 0.22), 0 2.5px 0 1px rgb(255 255 255 / 0.45);
+  pointer-events: none;
+}
+.eyelet-shade { z-index: 3; box-shadow: none; }
+.eyelet[data-side="left"] { translate: calc(-1 * var(--hx)) 0; }
+.eyelet[data-side="right"] { translate: var(--hx) 0; }
+.eyelet-shade[data-side="left"] { background: linear-gradient(to right, transparent 42%, var(--color-ink) 78%); }
+.eyelet-shade[data-side="right"] { background: linear-gradient(to left, transparent 42%, var(--color-ink) 78%); }
+.cord {
+  position: absolute;
+  z-index: 2;
+  top: var(--hy);
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 2px rgb(22 33 15 / 0.28));
+}
+.cord path { vector-effect: non-scaling-stroke; }
+.cord-edge { stroke: color-mix(in oklab, var(--cord) 68%, var(--color-ink)); stroke-width: 8px; }
+.cord-body { stroke: var(--cord); stroke-width: 5.5px; }
+.cord-shine { stroke: color-mix(in oklab, var(--cord) 45%, white); stroke-width: 1.75px; }
+.cord[data-turn="right"], .cord[data-turn="left"] { left: calc(50% + var(--hx)); width: calc(100% - 2 * var(--hx)); height: 13px; }
+.cord[data-turn="left"] { left: calc(-50% + var(--hx)); }
+.cord[data-turn^="down-"] { left: calc(50% + var(--hx)); width: calc(50% - var(--hx) + 9px); height: calc(100% + var(--gap)); }
+.cord[data-turn="down-left"] { left: -9px; transform: scaleX(-1); }
+
+/* The five lesson steps hang downwards on phones and run across on wide screens */
+.threaded { --key: 5rem; }
+@media (max-width: 63.99rem) {
+  .threaded { --key: 4rem; --cx: 2rem; }
+  .eyelet[data-side="top"] { top: 9px; }
+  .eyelet[data-side="bottom"] { top: calc(4rem - 9px); }
+  .eyelet-shade[data-side="top"] { background: linear-gradient(transparent 42%, var(--color-ink) 78%); }
+  .eyelet-shade[data-side="bottom"] { background: linear-gradient(to top, transparent 42%, var(--color-ink) 78%); }
+  .cord[data-turn="down"] { top: calc(4rem - 9px); left: calc(2rem - 5px); width: 10px; height: calc(100% - 4rem + 18px); }
 }
 
 @media print {
@@ -425,17 +491,14 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 @keyframes cable-draw { from { stroke-dashoffset: 1; } }
 
 /* Home page sections */
-@keyframes key-tap { 40% { transform: translateY(8px); } }
-.flow-line::after { content: ""; position: absolute; inset: 0; background: var(--color-line); }
-[data-view="waiting"] .flow-line::after { scale: 1 0; }
-[data-view="seen"] .flow-line::after { transform-origin: 0 0; animation: fill-down 380ms ease-in-out calc(200ms + var(--i) * 380ms) backwards; }
-[data-view="seen"] .step-key { animation: key-tap 320ms ease-in-out calc(var(--i) * 380ms) backwards; }
-@keyframes fill-down { from { scale: 1 0; } }
-@keyframes fill-right { from { scale: 0 1; } }
-@media (min-width: 64rem) {
-  [data-view="waiting"] .flow-line::after { scale: 0 1; }
-  [data-view="seen"] .flow-line::after { animation-name: fill-right; }
+[data-view="waiting"] .threaded .cord { clip-path: inset(-10px 100% -30px -10px); }
+[data-view="seen"] .threaded .cord { animation: thread-across 420ms ease-in-out calc(200ms + var(--i) * 380ms) backwards; }
+@keyframes thread-across { from { clip-path: inset(-10px 100% -30px -10px); } to { clip-path: inset(-10px -10px -30px -10px); } }
+@media (max-width: 63.99rem) {
+  [data-view="waiting"] .threaded .cord { clip-path: inset(-10px -10px 100% -10px); }
+  [data-view="seen"] .threaded .cord { animation-name: thread-down; }
 }
+@keyframes thread-down { from { clip-path: inset(-10px -10px 100% -10px); } to { clip-path: inset(-10px); } }
 
 /* Questions open and close smoothly where the browser can do it */
 @supports (interpolate-size: allow-keywords) {
@@ -457,14 +520,9 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 @keyframes answer-wrong { 20%, 60% { transform: translate(-7px, 4px); } 40%, 80% { transform: translate(7px, 4px); } }
 .step-footer { transition: background-color 220ms, border-color 220ms; }
 
-/* The path: keys lift under the pointer, the next one asks to be pressed, a full chest rattles */
-.flow-link:hover:not(:disabled) .path-key { transform: translateY(-4px); }
-.flow-link:active:not(:disabled) .path-key { transform: translateY(4px); }
-.path-next { animation: next-key 2.4s ease-in-out infinite; }
-.flow-link:hover .path-next, .flow-link:focus-visible .path-next { animation: none; }
-@keyframes next-key { 0%, 55%, 100% { transform: none; } 70% { transform: translateY(6px); } 85% { transform: translateY(-3px); } }
-button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite; }
-@keyframes chest-rattle { 0%, 60%, 100% { rotate: 0deg; } 68%, 84% { rotate: -6deg; } 76%, 92% { rotate: 6deg; } }
+/* A chest that is ready rattles inside its key */
+.chest-ready svg { animation: chest-rattle 1.8s ease-in-out infinite; }
+@keyframes chest-rattle { 0%, 60%, 100% { rotate: 0deg; } 68%, 84% { rotate: -9deg; } 76%, 92% { rotate: 9deg; } }
 [data-view="waiting"] .flow-cell { opacity: 0; }
 [data-view="seen"] .flow-cell { animation: cell-in 300ms ease-out calc(var(--i) * 45ms) backwards; }
 @keyframes cell-in { from { opacity: 0; } }
