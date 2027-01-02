@@ -369,10 +369,10 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   background: rgb(247 253 227 / 0.45);
   transition: max-width 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms, border-color 240ms, box-shadow 240ms;
 }
+.floating-bar[data-scrolled="true"] { max-width: 50rem; }
 .floating-bar[data-scrolled="true"], .floating-bar:has([aria-expanded="true"]) {
-  max-width: 50rem;
   border-color: rgb(22 33 15 / 0.14);
-  background: rgb(247 253 227 / 0.86);
+  background: rgb(247 253 227 / 0.93);
   backdrop-filter: blur(18px) saturate(1.5);
   box-shadow: 0 16px 40px -16px rgb(22 33 15 / 0.35);
 }
@@ -403,9 +403,142 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   font-weight: 500;
   transition: color 160ms;
 }
-.nav-link:hover, .nav-link[aria-current] { color: var(--color-ink); }
+.nav-link:is(:hover, [aria-current], [aria-expanded="true"]) { color: var(--color-ink); }
+button.nav-link { border: 0; background: none; font-family: inherit; cursor: pointer; }
+.nav-chevron { width: 0.875rem; height: 0.875rem; margin-right: -0.25rem; transform: rotate(90deg); transition: transform 220ms; }
+[aria-expanded="true"] > .nav-chevron { transform: rotate(-90deg); }
 
-/* Home page keyboard: dark keys, and only the ones that matter light up */
+/* The units panel hangs from the bar on two cords and swings down when opened */
+.units-panel {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 50%;
+  width: min(46rem, 100vw - 3rem);
+  padding-top: 2.5rem;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-50%) perspective(1100px) rotateX(-58deg);
+  transform-origin: 50% 0;
+  transition: transform 200ms ease-in, opacity 140ms ease-in, visibility 0s 200ms;
+}
+.units-panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) perspective(1100px);
+  transition: transform 620ms linear(0, 0.42 14%, 0.9 26%, 1.13 36%, 1.1 44%, 0.96 58%, 0.985 70%, 1.01 82%, 1), opacity 90ms;
+}
+.units-card {
+  padding: 1.75rem 1rem 1rem;
+  border-radius: 20px;
+  background: var(--color-panel);
+  box-shadow: inset 0 0 0 1px rgb(22 33 15 / 0.12), 0 5px 0 var(--color-line), 0 34px 60px -20px rgb(22 33 15 / 0.45);
+}
+.panel-cord {
+  --cord: var(--color-coral);
+  --cx: 50%;
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  width: 12px;
+  height: 3.75rem;
+}
+.panel-cord[data-side="left"] { left: 2.25rem; }
+.panel-cord[data-side="right"] { --cord: var(--color-sky); right: 2.25rem; }
+.panel-cord .eyelet[data-side="top"] { top: 0; }
+.panel-cord .eyelet[data-side="bottom"] { top: 100%; }
+.panel-cord .eyelet-shade[data-side="top"] { background: linear-gradient(transparent 42%, var(--color-ink) 78%); transform: scaleY(-1); }
+.panel-cord .eyelet-shade[data-side="bottom"] { background: linear-gradient(transparent 42%, var(--color-ink) 78%); }
+.panel-cord .cord[data-turn="down"] { top: 0; left: 1px; width: 10px; height: 100%; }
+.unit-menu { display: grid; gap: 0.25rem; }
+@media (min-width: 48rem) { .unit-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.375rem; } }
+.unit-link {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  height: 100%;
+  padding: 0.625rem;
+  border-radius: 14px;
+  transition: background-color 160ms;
+}
+.unit-link:hover { background: var(--color-page); }
+.unit-link .keycap { flex: none; transition: transform 160ms ease-out; }
+.unit-link:hover .keycap { transform: translateY(-3px) rotate(-5deg); }
+.unit-all {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3rem;
+  margin-top: 0.5rem;
+  padding: 0 1rem;
+  border-radius: 12px;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-weight: 600;
+  transition: background-color 160ms;
+}
+.unit-all:hover { background: var(--color-raised); }
+.site-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  inset-inline: -1px;
+  max-height: calc(100dvh - 6.5rem);
+  padding: 0.5rem 0.5rem 0.875rem;
+  border-radius: 20px;
+  background: var(--color-panel);
+  box-shadow: inset 0 0 0 1px rgb(22 33 15 / 0.12), 0 5px 0 var(--color-line), 0 34px 60px -20px rgb(22 33 15 / 0.45);
+  overflow-y: auto;
+  transform-origin: 50% 0; animation: menu-drop 340ms cubic-bezier(0.16, 1, 0.3, 1); }
+.site-menu[hidden] { display: none; }
+@media (min-width: 48rem) { .site-menu { display: none; } }
+@keyframes menu-drop { from { opacity: 0; transform: perspective(900px) rotateX(-32deg); } }
+
+/* First screen: a flat keyboard that turns into a 3D one as soon as the browser is ready */
+.hero { position: relative; isolation: isolate; }
+.hero-canvas {
+  position: absolute;
+  z-index: -1;
+  top: -2.5rem;
+  left: -1rem;
+  width: calc(100% + 2rem);
+  height: calc(100% + 5rem);
+  pointer-events: none;
+  opacity: 0;
+}
+.hero-canvas[data-scene="ready"] { opacity: 1; transition: opacity 180ms; }
+.hero-screen { max-width: 46rem; margin: 0 auto 1rem !important; }
+/* Holds the height of the 3D board from the start, so nothing below it jumps */
+.board-stage { position: relative; aspect-ratio: 1.16; }
+.board-stage[data-scene="flat"] { aspect-ratio: auto; }
+.board-stage[data-scene="ready"] { contain: layout; }
+.board-stage[data-scene="ready"] .board { position: static; padding: 0; background: none; box-shadow: none; }
+.board-stage[data-scene="ready"] .board-blank { display: none; }
+/* The real buttons stay, clear as glass, over the 3D keys */
+.board-stage[data-scene="ready"] :is(.hero-key, .space-slot > *) {
+  position: absolute;
+  min-height: 0;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+  transform: none;
+  transition: none;
+  animation: none;
+}
+.board-stage[data-scene="ready"]::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  inset: 78% 5% -7%;
+  border-radius: 50%;
+  background: rgb(22 33 15 / 0.42);
+  filter: blur(34px);
+}
+@media (min-width: 48rem) { .board-stage:not([data-scene="flat"]) { aspect-ratio: 2.3; } }
+@media (min-width: 40rem) { .hero-canvas { left: -1.5rem; width: calc(100% + 3rem); } }
+
+/* Dark keys, and only the ones that matter light up */
 .board {
   padding: 0.75rem;
   border-radius: 24px;
@@ -447,8 +580,9 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 .hero-key:active, .hero-key[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 #0c1408; }
 .hero-key:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 @keyframes key-wave { 35% { background: var(--k); color: var(--color-on-key); transform: translateY(3px); } }
-.space-key { display: grid; place-items: center; grid-column: 1 / -1; color: var(--color-soft); font-size: 0.9375rem; }
-.board-row .key { grid-column: 1 / -1; min-height: 3rem; border-radius: 10px; }
+.space-slot { display: grid; grid-column: 1 / -1; }
+.space-key { display: grid; place-items: center; color: var(--color-soft); font-size: 0.9375rem; }
+.space-slot .key { min-height: 3rem; border-radius: 10px; }
 @media (min-width: 48rem) {
   .board { padding: 1.125rem; border-radius: 28px; }
   .board-keys { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
@@ -457,7 +591,8 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   .hero-key { flex: 1 1 0; font-size: 1.0625rem; }
   .hero-key[data-long] { font-size: 0.9375rem; }
   .hero-key, .board-blank, .space-key { height: 3.625rem; border-radius: 12px; }
-  .space-key, .board-row .key { flex: 5.4 1 0; height: 3.625rem; border-radius: 12px; }
+  .space-slot { flex: 5.4 1 0; }
+  .space-slot > * { height: 3.625rem; border-radius: 12px; }
 }
 
 /* Cables from each unit to the middle key */
