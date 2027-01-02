@@ -4,51 +4,50 @@
   --font-sans: "Rubik Variable", system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
 
-  /* Light Sea Green leads: the first screen, main buttons and logo. Reading happens on a pale tint of it. */
-  --color-sea: #00a9a5;
-  --color-page: #edf8f6;
-  --color-panel: #ffffff;
-  --color-raised: #cce9e5;
-  --color-line: #b3d9d4;
-  --color-ink: #06231f;
-  --color-soft: #3d5f5a;
+  /* Tea Green is the page. Everything else is chosen to sit on it. */
+  --color-page: #e6f8b2;
+  --color-panel: #f7fde3;
+  --color-raised: #cde290;
+  --color-line: #bcd37e;
+  --color-ink: #16210f;
+  --color-soft: #4a5a36;
 
   /* Main buttons and the logo */
-  --color-brand: #00a9a5;
-  --color-on-brand: #06231f;
+  --color-brand: #1f3a17;
+  --color-on-brand: #e6f8b2;
   /* Text on any bright key */
-  --color-on-key: #06231f;
+  --color-on-key: #16210f;
 
   /* Key colours */
   --color-coral: #ff7a5c;
   --color-yellow: #ffc533;
-  --color-mint: #57cb76;
-  --color-sky: #6fb1ff;
-  --color-lime: #b9dc45;
+  --color-mint: #4cc97a;
+  --color-sky: #4fb0f5;
+  --color-teal: #2ec4b0;
   --color-rose: #ff8fb4;
   --color-orange: #f0782a;
   --color-red: #ff7a66;
 
   /* Colours dark enough to read as text or icons */
-  --color-good: #176a3b;
+  --color-good: #1c6b35;
   --color-bad: #ad2f1b;
-  --color-gold: #8f5500;
+  --color-gold: #965700;
   --color-link: #14609f;
   --color-flame: #c24e0c;
-  --color-focus: #06231f;
+  --color-focus: #16210f;
 }
 
-/* Code, the big keyboard and the footer are deep teal. The same names keep working inside them. */
+/* Code, the big keyboard and the footer are deep green. The same names keep working inside them. */
 .code-surface, .board, .site-footer {
-  --color-page: #082522;
-  --color-panel: #0e312d;
-  --color-raised: #19443f;
-  --color-line: #1f4c47;
-  --color-ink: #eafaf7;
-  --color-soft: #9dc4be;
-  --color-brand: #00a9a5;
-  --color-on-brand: #06231f;
-  --color-good: #7fe3a0;
+  --color-page: #14200f;
+  --color-panel: #1d2b16;
+  --color-raised: #2e3f25;
+  --color-line: #33452a;
+  --color-ink: #f2fbd9;
+  --color-soft: #adc096;
+  --color-brand: #e6f8b2;
+  --color-on-brand: #16210f;
+  --color-good: #86e39f;
   --color-bad: #ff9a85;
   --color-gold: #ffd35c;
   --color-link: #8ccdff;
@@ -56,27 +55,16 @@
   color: var(--color-ink);
 }
 
-/* The first screen. The colour stops behind the keyboard, which sits across the edge. */
-.hero {
-  --color-raised: #62cbc7;
-  --color-soft: #06332f;
-  --color-brand: #06302c;
-  --color-on-brand: #ffffff;
-  margin-top: -5.25rem;
-  padding-top: 5.25rem;
-  background: linear-gradient(var(--color-sea) calc(100% - 14rem), transparent 0);
-}
-
 html { background: var(--color-page); color: var(--color-ink); scroll-behavior: smooth; }
 * { scrollbar-width: thin; scrollbar-color: var(--color-line) transparent; }
-::selection { background: rgb(0 169 165 / 0.3); }
+::selection { background: rgb(31 58 23 / 0.22); }
 
 /* Code */
 .code-surface {
   margin: 0;
   padding: 1rem;
   overflow: auto;
-  background: #061c1a;
+  background: #121c0d;
   border-radius: 12px;
   box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
   font: 400 0.9375rem/1.6 "JetBrains Mono Variable", ui-monospace, monospace;
@@ -109,10 +97,10 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   resize: none;
   outline: none;
   color: transparent;
-  caret-color: #5fe0dc;
+  caret-color: #e6f8b2;
 }
-.code-editor-grid > textarea::selection { background: rgb(0 169 165 / 0.45); }
-.tok-comment { color: #83aaa3; font-style: italic; }
+.code-editor-grid > textarea::selection { background: rgb(230 248 178 / 0.3); }
+.tok-comment { color: #93a77d; font-style: italic; }
 .tok-string { color: #9fe6a0; }
 .tok-keyword { color: #ffa08a; }
 .tok-literal, .tok-number { color: #ffd35c; }
@@ -123,7 +111,7 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 /* Keycaps: the one shape used for anything you can press. Set --k to colour it. */
 .key {
   --k: var(--color-brand);
-  --side: color-mix(in oklab, var(--k) 55%, #062420);
+  --side: color-mix(in oklab, var(--k) 55%, #14200f);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -174,7 +162,7 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   white-space: nowrap;
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.55),
-    0 calc(var(--size) * 0.075) 0 color-mix(in oklab, var(--k) 52%, #062420);
+    0 calc(var(--size) * 0.075) 0 color-mix(in oklab, var(--k) 52%, #14200f);
 }
 .keycap[data-tone="brand"] { color: var(--color-on-brand); }
 /* Legends such as "delete" need smaller letters to fit. */
@@ -228,7 +216,7 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   height: 0.9rem;
   border-radius: 4px;
   background: var(--k);
-  box-shadow: 0 3px 0 color-mix(in oklab, var(--k) 55%, #062420);
+  box-shadow: 0 3px 0 color-mix(in oklab, var(--k) 55%, #14200f);
   animation: confetti-fall 2s cubic-bezier(0.3, 0.2, 0.7, 1) both;
 }
 @keyframes confetti-fall {
@@ -310,17 +298,17 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   max-width: 69rem;
   margin: 0.75rem auto 0;
   padding: 0.5rem;
-  border: 1px solid rgb(6 35 31 / 0.12);
+  border: 1px solid rgb(22 33 15 / 0.12);
   border-radius: 16px;
-  background: rgb(255 255 255 / 0.82);
+  background: rgb(247 253 227 / 0.45);
   transition: max-width 420ms cubic-bezier(0.16, 1, 0.3, 1), background-color 240ms, border-color 240ms, box-shadow 240ms;
 }
 .floating-bar[data-scrolled="true"], .floating-bar:has([aria-expanded="true"]) {
   max-width: 50rem;
-  border-color: rgb(6 35 31 / 0.14);
-  background: rgb(255 255 255 / 0.92);
+  border-color: rgb(22 33 15 / 0.14);
+  background: rgb(247 253 227 / 0.86);
   backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: 0 16px 40px -16px rgb(6 35 31 / 0.35);
+  box-shadow: 0 16px 40px -16px rgb(22 33 15 / 0.35);
 }
 .nav-track { position: relative; align-items: center; }
 .nav-track::before {
@@ -330,7 +318,7 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   left: 0;
   width: var(--w, 0);
   border-radius: 10px;
-  background: rgb(6 35 31 / 0.1);
+  background: rgb(22 33 15 / 0.1);
   opacity: 0;
   transform: translateX(var(--x, 0));
   transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1), width 260ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms;
@@ -355,12 +343,12 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 .board {
   padding: 0.75rem;
   border-radius: 24px;
-  background: linear-gradient(#123b37, #0a2a27);
+  background: linear-gradient(#24331c, #17230f);
   box-shadow:
     inset 0 1px 0 rgb(255 255 255 / 0.16),
     inset 0 0 0 1px rgb(255 255 255 / 0.05),
-    0 10px 0 -2px #041513,
-    0 60px 90px -40px rgb(6 35 31 / 0.4);
+    0 10px 0 -2px #0a1107,
+    0 60px 90px -40px rgb(22 33 15 / 0.4);
 }
 .board-keys { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.5rem; }
 .board-row { display: contents; }
@@ -369,8 +357,8 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
   height: 3rem;
   border: 0;
   border-radius: 10px;
-  background: linear-gradient(#1e4f49, #143f3a 60%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 4px 0 #051816;
+  background: linear-gradient(#374a2c, #2a3a20 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 4px 0 #0c1408;
 }
 .hero-key {
   min-width: 0;
@@ -388,9 +376,9 @@ html { background: var(--color-page); color: var(--color-ink); scroll-behavior: 
 .hero-key[data-choice], .hero-key[aria-pressed="true"] {
   background: linear-gradient(color-mix(in oklab, var(--k) 84%, white), var(--k) 55%);
   color: var(--color-on-key);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 0 color-mix(in oklab, var(--k) 52%, #062420), 0 0 28px -4px color-mix(in oklab, var(--k) 60%, transparent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 4px 0 color-mix(in oklab, var(--k) 52%, #14200f), 0 0 28px -4px color-mix(in oklab, var(--k) 60%, transparent);
 }
-.hero-key:active, .hero-key[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 #051816; }
+.hero-key:active, .hero-key[aria-pressed="true"] { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1px 0 #0c1408; }
 .hero-key:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
 @keyframes key-wave { 35% { background: var(--k); color: var(--color-on-key); transform: translateY(3px); } }
 .space-key { display: grid; place-items: center; grid-column: 1 / -1; color: var(--color-soft); font-size: 0.9375rem; }
@@ -502,14 +490,14 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   cursor: pointer;
   transition: background-color 180ms;
 }
-.explorer-tab:hover { background: rgb(6 35 31 / 0.05); }
+.explorer-tab:hover { background: rgb(22 33 15 / 0.05); }
 .explorer-number, .explorer-key {
   display: grid;
   place-items: center;
   flex-shrink: 0;
   border-radius: 11px;
-  background: linear-gradient(#1e4f49, #143f3a 60%);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 3px 0 #051816;
+  background: linear-gradient(#374a2c, #2a3a20 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.13), 0 3px 0 #0c1408;
   color: color-mix(in oklab, var(--k) 78%, white);
   transition: background-color 180ms, color 180ms, transform 120ms ease-out;
 }
@@ -517,7 +505,7 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
 .explorer-tab[aria-selected="true"] .explorer-number, .explorer-key[data-done="true"] {
   background: linear-gradient(color-mix(in oklab, var(--k) 84%, white), var(--k) 55%);
   color: var(--color-on-key);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 3px 0 color-mix(in oklab, var(--k) 52%, #062420);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.55), 0 3px 0 color-mix(in oklab, var(--k) 52%, #14200f);
 }
 .explorer-panels { display: grid; }
 .explorer-panel {
@@ -528,7 +516,7 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   padding: 1rem;
   border-radius: 24px;
   background: var(--color-panel);
-  box-shadow: inset 0 0 0 1px rgb(6 35 31 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(22 33 15 / 0.1);
 }
 .explorer-panel[data-open="true"] { display: flex; }
 .explorer-lesson a {
@@ -541,7 +529,7 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   font-weight: 500;
   transition: background-color 160ms;
 }
-.explorer-lesson a:hover { background: rgb(6 35 31 / 0.06); }
+.explorer-lesson a:hover { background: rgb(22 33 15 / 0.06); }
 .explorer-lesson a:active .explorer-key { transform: translateY(2px); }
 .explorer-key { width: 3.5rem; height: 2.875rem; font: 600 0.875rem / 1 var(--font-mono); white-space: nowrap; }
 .explorer-key[data-long] { font-size: 0.75rem; }
@@ -551,7 +539,7 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   .explorer { grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem; }
   .explorer-rail { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 0.25rem; }
   .explorer-tab { justify-content: flex-start; flex: 1; padding: 0.875rem; }
-  .explorer-tab[aria-selected="true"] { background: var(--color-panel); box-shadow: inset 0 0 0 1px rgb(6 35 31 / 0.1); }
+  .explorer-tab[aria-selected="true"] { background: var(--color-panel); box-shadow: inset 0 0 0 1px rgb(22 33 15 / 0.1); }
   .explorer-panel { display: flex; visibility: hidden; grid-area: 1 / 1; padding: 1.25rem; }
   .explorer-panel[data-open="true"] { visibility: visible; }
 }
@@ -571,9 +559,9 @@ button.flow-link .path-next { animation: chest-rattle 1.8s ease-in-out infinite;
   padding: 0;
   border: 0;
   border-radius: clamp(16px, 2.4vw, 36px) clamp(16px, 2.4vw, 36px) 0 0;
-  background: linear-gradient(#174742, #0b2c28 85%);
+  background: linear-gradient(#2c3d22, #18250f 85%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
-  color: #5f9a93;
+  color: #829a69;
   font-size: clamp(4rem, 17vw, 14.5rem);
   font-weight: 800;
   line-height: 1;
