@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Stars } from "@/components/rewards/Stars";
+import { Cord, type CordTurn, Eyelet } from "@/components/ui/Cord";
 import { Icon } from "@/components/ui/Icon";
 import { InView } from "@/components/ui/InView";
 import { Meter } from "@/components/ui/Meter";
@@ -10,17 +11,15 @@ import { SHORT_TITLES, unitColor } from "@/lib/content/look";
 import { isUnlocked, nextLessonId } from "@/lib/game/state";
 import { useGame } from "@/lib/game/store";
 
-type Turn = "right" | "left" | "down-right" | "down-left" | "none";
-
 /**
  * Lay items out like a flow chart that snakes: left to right, down,
- * then right to left. Returns the grid cell and which way its line leaves.
+ * then right to left. Returns the grid cell and which way its cord leaves.
  */
 function snake(index: number, count: number, columns: number) {
   const row = Math.floor(index / columns);
   const step = index % columns;
   const forwards = row % 2 === 0;
-  let turn: Turn = forwards ? "right" : "left";
+  let turn: CordTurn = forwards ? "right" : "left";
   if (step === columns - 1) turn = forwards ? "down-right" : "down-left";
   if (index === count - 1) turn = "none";
   return { row: row + 1, column: (forwards ? step : columns - 1 - step) + 1, turn };
@@ -45,8 +44,6 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
     const small = snake(index, count, 3);
     const large = snake(index, count, 5);
     return {
-      "data-turn": small.turn,
-      "data-turn-lg": large.turn,
       "data-passed": passed || undefined,
       style: {
         "--i": index,
@@ -57,6 +54,16 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
       } as React.CSSProperties
     };
   };
+
+  /** The holes in a key and the cord that leaves it, for the phone and the wide layout. */
+  const threading = (index: number) => (
+    <>
+      {index > 0 && <Eyelet side="left" />}
+      <Eyelet side="right" />
+      <Cord turn={snake(index, count, 3).turn} className="sm:hidden" />
+      <Cord turn={snake(index, count, 5).turn} className="max-sm:hidden" />
+    </>
+  );
 
   return (
     <section
@@ -92,27 +99,25 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
                   aria-label={`Day ${id}: ${lesson.title}${record ? `, ${record.stars} of 3 stars` : open ? "" : ", locked"}`}
                 >
                   <span
-                    className={`keycap path-key ${isNext ? "path-next" : ""}`}
+                    className="keycap path-key"
                     data-locked={!open || undefined}
                     data-long={lesson.keycap.length > 4 || undefined}
                   >
                     {lesson.keycap}
                   </span>
-                  <span className={`text-sm leading-tight ${open ? "font-semibold" : "text-soft"}`}>
+                  <span className={`text-sm leading-tight max-sm:max-w-20 ${open ? "font-semibold" : "text-soft"}`}>
                     {SHORT_TITLES[id]}
                   </span>
                   <span className="flex h-5 items-center text-sm">
                     {record ? (
                       <Stars count={record.stars} />
-                    ) : isNext ? (
-                      <span className="font-bold">
-                        Start here
-                      </span>
                     ) : (
                       !open && <Icon name="lock" className="size-4 text-soft" />
                     )}
                   </span>
                 </Link>
+                {threading(index)}
+                {isNext && <span className="path-tag">Start</span>}
               </li>
             );
           })}
@@ -124,7 +129,7 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
               onClick={() => onOpenChest(unit)}
             >
               <span
-                className={`keycap path-key ${chestReady ? "path-next" : ""}`}
+                className={`keycap path-key ${chestReady ? "chest-ready" : ""}`}
                 data-locked={(!chestReady && !chestOpened) || undefined}
                 style={{ "--k": "var(--color-yellow)" } as React.CSSProperties}
               >
@@ -137,6 +142,9 @@ export function UnitPath({ unit, onOpenChest }: UnitPathProps) {
                 <Icon name="gem" className="size-4 text-link" /> 50
               </span>
             </button>
+            <Eyelet side="left" />
+            <Eyelet side="right" />
+            {chestReady && <span className="path-tag">Open</span>}
           </li>
         </ol>
       </InView>
